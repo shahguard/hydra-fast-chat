@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HYDRA APEX — Autonomous Improvement Dashboard</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; padding: 20px; }
+    h1 { margin: 0 0 8px; font-size: 1.5rem; color: #38bdf8; }
+    .sub { color: #94a3b8; margin-bottom: 18px; font-size: 0.9rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; margin-bottom: 18px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 14px; }
+    .label { font-size: 0.75rem; text-transform: uppercase; color: #94a3b8; }
+    .val { font-size: 1.25rem; font-weight: 700; margin-top: 4px; }
+    .controls button { background: #0284c7; color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; margin-right: 8px; }
+    .controls button.warn { background: #d97706; }
+    .controls button.stop { background: #dc2626; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid #334155; }
+    th { color: #94a3b8; }
+    pre { background: #0b1120; padding: 10px; border-radius: 6px; overflow-x: auto; font-size: 0.8rem; }
+  </style>
+</head>
+<body>
+  <h1>HYDRA APEX v1.0 — Autonomous Performance Evolution</h1>
+  <div class="sub">Offline-first cognitive &amp; experimental improvement dashboard (usable even when local LLM is offline).</div>
+
+  <div class="controls" style="margin-bottom: 16px;">
+    <button onclick="refreshState()">Refresh</button>
+    <button class="warn" onclick="controlSession('pause')">Pause</button>
+    <button onclick="controlSession('resume')">Resume</button>
+    <button class="stop" onclick="controlSession('stop')">Stop</button>
+  </div>
+
+  <div class="grid">
+    <div class="card"><div class="label">Current Goal</div><div class="val" id="goal">-</div></div>
+    <div class="card"><div class="label">Benchmark Target</div><div class="val" id="bm">-</div></div>
+    <div class="card"><div class="label">Baseline Score</div><div class="val" id="base">-</div></div>
+    <div class="card"><div class="label">Best Score</div><div class="val" id="best">-</div></div>
+    <div class="card"><div class="label">Experiments</div><div class="val" id="expCount">0</div></div>
+    <div class="card"><div class="label">Session Status</div><div class="val" id="status">-</div></div>
+    <div class="card"><div class="label">Host RAM</div><div class="val" id="ram">-</div></div>
+    <div class="card"><div class="label">Model Weights Updated</div><div class="val">false (v1.0)</div></div>
+  </div>
+
+  <div class="card" style="margin-bottom: 14px;">
+    <div class="label">Active Research Question</div>
+    <div id="rq" style="margin-top: 6px;">-</div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="label">Candidates &amp; Comparisons</div>
+      <table id="candTable"><thead><tr><th>ID</th><th>Approach</th><th>Status</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="card">
+      <div class="label">Experiments &amp; Failure Analysis</div>
+      <table id="expTable"><thead><tr><th>ID</th><th>Status</th><th>Failure</th><th>Time(s)</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="label">Approved Sources</div>
+      <table id="srcTable"><thead><tr><th>ID</th><th>Name</th><th>Status</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div class="card">
+      <div class="label">Learning History (Strategies)</div>
+      <table id="stratTable"><thead><tr><th>Strategy</th><th>Attempts</th><th>Avg Reward</th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="label">Latest Session Report</div>
+    <pre id="reportBox">No report loaded.</pre>
+  </div>
+
+  <script>
+    let currentSessionId = "";
+    async function refreshState() {
+      const res = await fetch("/api/apex/state");
+      const d = await res.json();
+      document.getElementById("goal").textContent = d.goal ? `${d.goal.goal_id}: ${d.goal.name}` : "None";
+      document.getElementById("bm").textContent = d.benchmark ? `${d.benchmark.id} v${d.benchmark.version}` : "None";
+      document.getElementById("base").textContent = d.baseline_score !== null ? d.baseline_score : "-";
+      const ckpt = d.session ? d.session.checkpoint : {};
+      currentSessionId = d.session ? d.session.session_id : "";
+      document.getElementById("best").textContent = ckpt.best_score ?? "-";
+      document.getElementById("expCount").textContent = ckpt.experiments_completed ?? d.experiments.length;
+      document.getElementById("status").textContent = d.session ? `${d.session.status} (${currentSessionId})` : "IDLE";
+      document.getElementById("ram").textContent = `${d.ram.used_mb} / ${d.ram.total_mb} MB (${d.ram.load_pct}%)`;
+      document.getElementById("rq").textContent = ckpt.active_research_question || "-";
+
+      document.querySelector("#candTable tbody").innerHTML = d.candidates.map(c => `<tr><td>${c.id}</td><td>${c.approach}</td><td>${c.status}</td></tr>`).join("");
+      document.querySelector("#expTable tbody").innerHTML = d.experiments.map(e => `<tr><td>${e.id}</td><td>${e.status}</td><td>${e.failure_category || "-"}</td><td>${e.runtime_seconds}</td></tr>`).join("");
+      document.querySelector("#srcTable tbody").innerHTML = d.sources.map(s => `<tr><td>${s.id}</td><td>${s.name}</td><td>${s.status}</td></tr>`).join("");
+      document.querySelector("#stratTable tbody").innerHTML = d.strategies.map(s => `<tr><td>${s.strategy}</td><td>${s.attempts}</td><td>${(s.total_reward / Math.max(1, s.attempts)).toFixed(3)}</td></tr>`).join("");
+
+      if (d.reports && d.reports.length) {
+        const rr = await fetch(`/api/apex/reports?name=${encodeURIComponent(d.reports[0])}`);
+        document.getElementById("reportBox").textContent = JSON.stringify(await rr.json(), null, 2);
+      }
+    }
+    async function controlSession(action) {
+      if (!currentSessionId) return;
+      await fetch("/api/apex/session/control", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({action, session_id: currentSessionId})
+      });
+      refreshState();
+    }
+    refreshState();
+  </script>
+</body>
+</html>

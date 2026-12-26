@@ -1,0 +1,2 @@
+HYDRA Offline Setup Guide
+HYDRA offline mode uses Qwen3-1.7B-Instruct-Q4_K_M.gguf with llama.cpp server at 127.0.0.1:8080, 4 CPU threads, 0 GPU layers, and 2048-token initial context on 8 GB DDR4 RAM.

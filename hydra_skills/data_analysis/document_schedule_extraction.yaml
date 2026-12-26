@@ -1,0 +1,12 @@
+name: document_schedule_extraction
+description: Real workspace document extraction (.txt, .csv, .json, .docx, .xlsx, .pdf) + deterministic calculation.
+activation_conditions: ["extract", "document", "pdf", "docx", "xlsx", "csv", "quotation", "schedule"]
+required_inputs: ["file_path_or_workspace"]
+instructions: |
+  Read actual workspace files via McpSecurityPolicy and core.tools.document_extractor.
+  Perform all dimensional/weight arithmetic deterministically via core.calculator.
+available_tools: ["document_extractor", "calculator"]
+safety_restrictions: ["Never fabricate schedule items when files are missing"]
+expected_output: "Structured extracted items and authoritative calculated totals."
+verification_procedure: "Verify extracted source file exists and totals match AST calculator."
+test_cases: ["Extract data/sample_quotation_schedule.txt and compute area/weight"]

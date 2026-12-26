@@ -1,0 +1,61 @@
+{
+  "mode": "OFFLINE HEURISTIC & STRUCTURE SIMULATION",
+  "routing_accuracy_pct": 100.0,
+  "average_latency_ms": 0.88,
+  "results": [
+    {
+      "id": "GSM8K-01",
+      "benchmark": "GSM8K",
+      "expected_intent": "math",
+      "actual_intent": "math",
+      "intent_match": true,
+      "latency_ms": 3.19,
+      "success": true
+    },
+    {
+      "id": "GSM8K-02",
+      "benchmark": "GSM8K",
+      "expected_intent": "math",
+      "actual_intent": "math",
+      "intent_match": true,
+      "latency_ms": 0.65,
+      "success": true
+    },
+    {
+      "id": "MATH-01",
+      "benchmark": "MATH",
+      "expected_intent": "math",
+      "actual_intent": "math",
+      "intent_match": true,
+      "latency_ms": 0.31,
+      "success": true
+    },
+    {
+      "id": "StrategyQA-01",
+      "benchmark": "StrategyQA",
+      "expected_intent": "general",
+      "actual_intent": "general",
+      "intent_match": true,
+      "latency_ms": 0.38,
+      "success": true
+    },
+    {
+      "id": "ProofWriter-01",
+      "benchmark": "ProofWriter",
+      "expected_intent": "math",
+      "actual_intent": "math",
+      "intent_match": true,
+      "latency_ms": 0.36,
+      "success": true
+    },
+    {
+      "id": "CodeEval-01",
+      "benchmark": "HumanEval-Lite",
+      "expected_intent": "code",
+      "actual_intent": "code",
+      "intent_match": true,
+      "latency_ms": 0.4,
+      "success": true
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "timestamp_utc": "2026-12-02T11:34:11Z",
+  "model": "Qwen3-1.7B-Q4_K_M.gguf",
+  "ram_before_load": {
+    "total_mb": 8069.9,
+    "used_mb": 5219.4,
+    "avail_mb": 2850.5,
+    "load_pct": 64
+  },
+  "ram_after_load": {
+    "total_mb": 8069.9,
+    "used_mb": 7153.3,
+    "avail_mb": 916.6,
+    "load_pct": 88
+  },
+  "llama_server_after_load": {
+    "rss_mb": 2004.68,
+    "peak_rss_mb": 2004.68,
+    "cpu_sec": 2.95
+  },
+  "llama_server_peak": {
+    "rss_mb": 2264.67,
+    "peak_rss_mb": 2268.63,
+    "cpu_sec": 276.72
+  },
+  "hydra_process": {
+    "rss_mb": 53.43,
+    "peak_rss_mb": 53.43,
+    "cpu_sec": 0.78
+  },
+  "model_load_time_ms": 2874.0,
+  "ttft_ms": 384.1,
+  "stream_total_ms": 6324.3,
+  "stream_chunks": 58,
+  "llama_timings": {
+    "prompt_per_second": 77.33,
+    "predicted_per_second": 8.45
+  },
+  "context_2048_test": {
+    "pass": true,
+    "latency_ms": 15839.8,
+    "tokens": 1313,
+    "response": "alpha"
+  },
+  "tests_passed": 10,
+  "tests_total": 10,
+  "tests": {
+    "1_simple_conversation": {
+      "pass": true,
+      "response": "I'm an AI assistant designed to help with information, answer questions, and assist with various tasks.",
+      "tokens": 45,
+      "latency_ms": 2679.74
+    },
+    "2_multistep_planning": {
+      "pass": true,
+      "response": "Certainly! Here's a breakdown of building a REST API into **three numbered steps**:\n\n---\n\n### **Step 1: Define the API Requirements and Design the Endpoints**\n\n- **Objective**: Clearly outline what th",
+      "latency_ms": 19080.61
+    },
+    "3_python_code_gen": {
+      "pass": true,
+      "response": "Here's a Python function `def cube(n: int) -> int:` that returns `n**3` inside a Python block:\n\n```python\ndef cube(n: int) -> int:\n    return n ** 3\n```\n\nThis function takes an integer `n` as input an",
+      "exec_err": "",
+      "latency_ms": 7712.86
+    },
+    "4_python_debugging": {
+      "pass": true,
+      "response": "The syntax error in the code is that the `return` statement is incomplete. The line `return x +` is missing the `)` to close the expression.\n\nHere's the corrected code:\n\n```python\ndef f(x):\n    return",
+      "latency_ms": 12804.17
+    },
+    "5_arithmetic_algebra": {
+      "pass": true,
+      "response": "We are given the equation:\n\n$$\n3x + 5 = 20\n$$\n\n### Step 1: Subtract 5 from both sides\n$$\n3x = 20 - 5\n$$\n$$\n3x = 15\n$$\n\n### Step 2: Divide both sides by 3\n$$\nx = \\frac{15}{3}\n$$\n$$\nx = 5\n$$\n\n### Final ",
+      "latency_ms": 10123.11
+    },
+    "6_sympy_verification": {
+      "pass": true,
+      "result": [
+        "5"
+      ]
+    },
+    "7_z3_constraint_solving": {
+      "pass": true,
+      "details": "Z3 proved property holds universally (negation is UNSAT)."
+    },
+    "8_local_project_memory": {
+      "pass": true,
+      "persisted_value": "Qwen3-1.7B-Q4_K_M"
+    },
+    "9_sequential_agent_workflow": {
+      "pass": true,
+      "provider": "llamacpp",
+      "ledger": {
+        "objective": "Write a Python function `def double(x: int) -> int` returning x*2 in a ```python block.",
+        "total_tasks": 2,
+        "status_counts": {
+          "verified": 2
+        },
+        "all_verified": true,
+        "incomplete_tasks": [],
+        "failure_streak": 0
+      },
+      "latency_ms": 4717.28
+    },
+    "10_independent_verification": {
+      "pass": true,
+      "overall_status": "unknown",
+      "abstained": true
+    }
+  }
+}

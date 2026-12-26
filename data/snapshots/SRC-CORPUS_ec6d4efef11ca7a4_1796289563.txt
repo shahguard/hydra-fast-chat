@@ -1,0 +1,2 @@
+SQLite Persistent Memory
+SQLite persistent memory isolates user_memory and project_memory tables, stores conversation history, and prevents cross-project data leakage using strict project_id scoping.

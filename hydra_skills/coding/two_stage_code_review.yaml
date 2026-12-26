@@ -1,0 +1,12 @@
+name: two_stage_code_review
+description: Superpowers-adapted two-stage review separating specification compliance from engineering quality.
+activation_conditions: ["review", "audit code", "pr", "diff", "check implementation"]
+required_inputs: ["diff_or_code", "requirements"]
+instructions: |
+  Stage 1 (Specification Compliance): Verify every requirement and edge case is satisfied.
+  Stage 2 (Engineering Quality): Inspect correctness, security, maintainability, and error handling.
+available_tools: ["semantic_code", "verification_engine"]
+safety_restrictions: ["Report missing tests or unverified paths honestly"]
+expected_output: "Structured two-stage review with PASS/FAIL per stage."
+verification_procedure: "Confirm both spec checklist and static/test checks are backed by evidence."
+test_cases: ["Review auth endpoint against privilege escalation"]

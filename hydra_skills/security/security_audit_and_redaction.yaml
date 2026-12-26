@@ -1,0 +1,11 @@
+name: security_audit_and_redaction
+description: Security boundary audit covering path traversal, auth/RBAC, rate limits, and secret redaction.
+activation_conditions: ["security", "vulnerability", "auth", "rbac", "traversal", "injection", "secret", "audit"]
+required_inputs: ["target_module_or_endpoint"]
+instructions: |
+  Verify workspace isolation, JWT/API-key validation, RBAC enforcement, body size caps, and zero secret leaks in logs.
+available_tools: ["semantic_code", "security_policy"]
+safety_restrictions: ["Never log API keys, tokens, or .env values"]
+expected_output: "Security findings list with verified/unverified boundary status."
+verification_procedure: "Run adversarial and independent security tests."
+test_cases: ["Verify cross-user isolation and forged approved_by_human rejection"]

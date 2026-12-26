@@ -1,0 +1,67 @@
+{
+  "mcpServers": {
+    "hydra_system": {
+      "command": "python",
+      "args": ["-m", "core.mcp_runtime"],
+      "env": {
+        "PYTHONPATH": "."
+      },
+      "tools": [
+        {
+          "name": "get_codebase_skeleton",
+          "description": "Extracts token-compressed AST skeleton map of classes, methods, and functions",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "target_dir": {
+                "type": "string",
+                "description": "Root directory to scan (defaults to current project root)"
+              },
+              "max_chars": {
+                "type": "integer",
+                "description": "Maximum character budget for the AST skeleton output"
+              }
+            }
+          }
+        },
+        {
+          "name": "query_vector_index",
+          "description": "Searches local ChromaDB vector store for relevant reasoning trajectories and code snippets",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "query": {
+                "type": "string",
+                "description": "Semantic search query text"
+              },
+              "top_k": {
+                "type": "integer",
+                "description": "Number of top results to return"
+              }
+            },
+            "required": ["query"]
+          }
+        },
+        {
+          "name": "run_heman_maintenance",
+          "description": "Executes full connectivity, cache eviction, and configuration validation check",
+          "input_schema": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "description": "Specific action: full, validate, evict, rebuild, connectivity",
+                "enum": ["full", "validate", "evict", "rebuild", "connectivity"]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "d:/code 1/Project bot/VS code Bot opencode"],
+      "tools": []
+    }
+  }
+}

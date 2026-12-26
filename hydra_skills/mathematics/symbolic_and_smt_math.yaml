@@ -1,0 +1,13 @@
+name: symbolic_and_smt_math
+description: Independent symbolic algebra (SymPy) and SMT proof/counterexample (Z3) verification.
+activation_conditions: ["solve", "prove", "equation", "counterexample", "math", "algebra", "inequality", "calculate"]
+required_inputs: ["mathematical_statement"]
+instructions: |
+  Separate numerical approximations from symbolic identities (SymPy) and formal SMT checks (Z3).
+  Check boundary conditions and search for counterexamples before claiming universality.
+  Never label an informal LLM proof as formally verified.
+available_tools: ["math_engine", "calculator"]
+safety_restrictions: ["Do not claim open problems are solved"]
+expected_output: "Result tagged with exact evidence_level (symbolic_identity | formally_verified_smt | numerical_evidence)."
+verification_procedure: "Execute SymPy/Z3/AST check and record exact engine output."
+test_cases: ["Solve x^2 - 5*x + 6 = 0", "Check x^2 > x for all integers"]

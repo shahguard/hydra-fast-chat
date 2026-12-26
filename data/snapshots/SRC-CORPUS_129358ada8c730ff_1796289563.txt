@@ -1,0 +1,2 @@
+Independent Verification Engine
+The IndependentVerificationEngine checks claims using SymPy algebraic substitution, Z3 SMT solver SAT/UNSAT counterexamples, deterministic calculator arithmetic, and sandboxed Python AST execution.

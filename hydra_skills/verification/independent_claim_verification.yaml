@@ -1,0 +1,12 @@
+name: independent_claim_verification
+description: Claim-level verification and hallucination control using IndependentVerificationEngine.
+activation_conditions: ["verify", "fact check", "contradiction", "hallucination", "evidence", "abstain"]
+required_inputs: ["draft_answer"]
+instructions: |
+  Extract atomic claims, assumptions, and contradictions. Classify each claim into the 5-tier status taxonomy.
+  Abstain when evidence is insufficient and require_evidence=True.
+available_tools: ["verification_engine", "math_engine", "research_engine"]
+safety_restrictions: ["Never mark a claim verified merely because two models agree"]
+expected_output: "VerificationReport with explicit checks_performed and claim statuses."
+verification_procedure: "Confirm every verified claim has an independent oracle or source provenance."
+test_cases: ["Verify '2 + 3 = 5' vs reject '2 + 3 = 99'"]

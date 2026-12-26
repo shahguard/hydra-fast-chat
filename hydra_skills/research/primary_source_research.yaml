@@ -1,0 +1,13 @@
+name: primary_source_research
+description: Source-grounded academic and technical documentation research with strict citation provenance.
+activation_conditions: ["research", "paper", "arxiv", "citation", "study", "literature", "source"]
+required_inputs: ["research_query"]
+instructions: |
+  Retrieve primary sources via OpenAlex, arXiv, or local technical docs.
+  Preserve URLs, DOIs, and publication dates. Detect conflicting sources across versions/years.
+  Distinguish verified_facts, interpretations, hypotheses, and unknowns.
+available_tools: ["research_engine", "context7_docs"]
+safety_restrictions: ["Never invent references or citations"]
+expected_output: "Reproducible research report with source URLs and uncertainty classification."
+verification_procedure: "Verify every cited URL/ID exists in retrieved SourceRecords."
+test_cases: ["Research Attention Is All You Need with OpenAlex/arXiv"]

@@ -1,0 +1,31 @@
+{
+  "timestamp_utc": "2026-12-01T11:26:22Z",
+  "qwen_alone": {
+    "total": 50,
+    "api_success_rate": 100.0,
+    "correctness_pct": 88.0,
+    "verification_pct": 52.0,
+    "avg_latency_ms": 1983.4,
+    "total_tokens": 9792,
+    "estimated_cost_usd": 0.0
+  },
+  "deepseek_alone": {
+    "total": 50,
+    "api_success_rate": 100.0,
+    "correctness_pct": 70.0,
+    "verification_pct": 30.0,
+    "avg_latency_ms": 1492.5,
+    "total_tokens": 8491,
+    "estimated_cost_usd": 0.0
+  },
+  "hydra_collaboration": {
+    "total": 50,
+    "api_success_rate": 100.0,
+    "correctness_pct": 88.0,
+    "verification_pct": 54.0,
+    "avg_latency_ms": 4724.8,
+    "total_tokens": 20444,
+    "estimated_cost_usd": 0.0,
+    "disagreements_detected": 6
+  }
+}

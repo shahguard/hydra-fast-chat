@@ -1,0 +1,24 @@
+# LibreChat Custom Endpoint Configuration for HYDRA (Phase B)
+# Upstream Project: LibreChat (https://github.com/danny-avila/LibreChat, MIT License)
+# Preserve upstream LibreChat attribution when deploying the containerized LibreChat UI.
+
+version: 1.2.1
+cache: true
+
+endpoints:
+  custom:
+    - name: "HYDRA Multi-Architecture"
+      apiKey: "${HYDRA_USER_API_KEY}"
+      baseURL: "http://host.docker.internal:8000/v1"
+      models:
+        default:
+          - "hydra-auto"
+          - "qwen/qwen/qwen3.8-flash"
+          - "qwen/qwen/qwen3.8-max-0902"
+          - "deepseek/deepseek/deepseek-v4.1-flash"
+        fetch: true
+      titleConvo: true
+      titleModel: "hydra-auto"
+      summarize: false
+      forcePrompt: false
+      modelDisplayLabel: "HYDRA"

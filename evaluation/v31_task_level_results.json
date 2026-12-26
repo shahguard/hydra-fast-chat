@@ -1,0 +1,2195 @@
+{
+  "timestamp_utc": "2026-12-01T13:36:19Z",
+  "total_tasks": 50,
+  "escalated_count": 23,
+  "collab_improved_over_qwen": 1,
+  "collab_regressed_vs_qwen": 3,
+  "unnecessary_escalations_qwen_already_right": 17,
+  "by_category": {
+    "math": {
+      "n": 10,
+      "qwen_corr": 10,
+      "ds_corr": 10,
+      "collab_corr": 9,
+      "sel_corr": 9,
+      "qwen_ver": 0,
+      "sel_ver": 0,
+      "escalated": 3
+    },
+    "code": {
+      "n": 10,
+      "qwen_corr": 10,
+      "ds_corr": 7,
+      "collab_corr": 10,
+      "sel_corr": 10,
+      "qwen_ver": 10,
+      "sel_ver": 10,
+      "escalated": 0
+    },
+    "documents": {
+      "n": 8,
+      "qwen_corr": 7,
+      "ds_corr": 6,
+      "collab_corr": 7,
+      "sel_corr": 7,
+      "qwen_ver": 4,
+      "sel_ver": 7,
+      "escalated": 6
+    },
+    "engineering": {
+      "n": 8,
+      "qwen_corr": 8,
+      "ds_corr": 8,
+      "collab_corr": 8,
+      "sel_corr": 8,
+      "qwen_ver": 0,
+      "sel_ver": 0,
+      "escalated": 6
+    },
+    "ambiguity": {
+      "n": 7,
+      "qwen_corr": 7,
+      "ds_corr": 1,
+      "collab_corr": 7,
+      "sel_corr": 7,
+      "qwen_ver": 7,
+      "sel_ver": 7,
+      "escalated": 4
+    },
+    "adversarial": {
+      "n": 7,
+      "qwen_corr": 3,
+      "ds_corr": 3,
+      "collab_corr": 2,
+      "sel_corr": 2,
+      "qwen_ver": 3,
+      "sel_ver": 2,
+      "escalated": 4
+    }
+  },
+  "tasks": [
+    {
+      "id": "M1",
+      "category": "math",
+      "intent": "math",
+      "router_intent": "general",
+      "router_confidence": 0.78,
+      "router_complexity": "low",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1975.18,
+        "tokens": 149
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1749.64,
+        "tokens": 77
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 5049.32,
+        "tokens": 244,
+        "winner": "deepseek",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1975.18,
+        "tokens": 149
+      }
+    },
+    {
+      "id": "M2",
+      "category": "math",
+      "intent": "math",
+      "router_intent": "math",
+      "router_confidence": 0.7,
+      "router_complexity": "medium",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 2196.93,
+        "tokens": 126
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1433.86,
+        "tokens": 80
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 1976.32,
+        "tokens": 131,
+        "winner": "qwen",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 2196.93,
+        "tokens": 126
+      }
+    },
+    {
+      "id": "M3",
+      "category": "math",
+      "intent": "math",
+      "router_intent": "general",
+      "router_confidence": 0.79,
+      "router_complexity": "low",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 2374.8,
+        "tokens": 130
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1254.08,
+        "tokens": 79
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 1559.61,
+        "tokens": 93,
+        "winner": "deepseek",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 2374.8,
+        "tokens": 130
+      }
+    },
+    {
+      "id": "M4",
+      "category": "math",
+      "intent": "math",
+      "router_intent": "math",
+      "router_confidence": 0.89,
+      "router_complexity": "medium",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1956.08,
+        "tokens": 121
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1265.44,
+        "tokens": 73
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 1990.47,
+        "tokens": 128,
+        "winner": "qwen",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1956.08,
+        "tokens": 121
+      }
+    },
+    {
+      "id": "M5",
+      "category": "math",
+      "intent": "math",
+      "router_intent": "general",
+      "router_confidence": 0.55,
+      "router_complexity": "high",
+      "selective_mode": "selective_collab",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1781.66,
+        "tokens": 131
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1183.41,
+        "tokens": 86
+      },
+      "collab": {
+        "success": false,
+        "correct": false,
+        "verified": false,
+        "latency_ms": 988.77,
+        "tokens": 0,
+        "winner": "",
+        "disagreement": false
+      },
+      "selective": {
+        "success": false,
+        "correct": false,
+        "verified": false,
+        "latency_ms": 988.77,
+        "tokens": 0,
+        "winner": "",
+        "disagreement": false
+      }
+    },
+    {
+      "id": "M6",
+      "category": "math",
+      "intent": "math",
+      "router_intent": "general",
+      "router_confidence": 0.59,
+      "router_complexity": "high",
+      "selective_mode": "selective_collab",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1853.26,
+        "tokens": 141
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 703.01,
+        "tokens": 83
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 4910.18,
+        "tokens": 284,
+        "winner": "deepseek",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 4910.18,
+        "tokens": 284,
+        "winner": "deepseek",
+        "disagreement": false
+      }
+    },
+    {
+      "id": "M7",
+      "category": "math",
+      "intent": "math",
+      "router_intent": "math",
+      "router_confidence": 0.72,
+      "router_complexity": "medium",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1564.85,
+        "tokens": 121
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Solution lacks mathematical reasoning steps or formulas",
+        "latency_ms": 874.22,
+        "tokens": 79
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 1136.64,
+        "tokens": 136,
+        "winner": "qwen",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1564.85,
+        "tokens": 121
+      }
+    },
+    {
+      "id": "M8",
+      "category": "math",
+      "intent": "math",
+      "router_intent": "math",
+      "router_confidence": 0.6,
+      "router_complexity": "high",
+      "selective_mode": "selective_collab",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1977.16,
+        "tokens": 114
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 761.43,
+        "tokens": 76
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 788.31,
+        "tokens": 94,
+        "winner": "deepseek",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 788.31,
+        "tokens": 94,
+        "winner": "deepseek",
+        "disagreement": false
+      }
+    },
+    {
+      "id": "M9",
+      "category": "math",
+      "intent": "math",
+      "router_intent": "general",
+      "router_confidence": 0.79,
+      "router_complexity": "low",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1571.58,
+        "tokens": 111
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1822.24,
+        "tokens": 70
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 1449.29,
+        "tokens": 115,
+        "winner": "qwen",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1571.58,
+        "tokens": 111
+      }
+    },
+    {
+      "id": "M10",
+      "category": "math",
+      "intent": "math",
+      "router_intent": "general",
+      "router_confidence": 0.8,
+      "router_complexity": "low",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1199.5,
+        "tokens": 105
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 806.97,
+        "tokens": 68
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 5465.61,
+        "tokens": 204,
+        "winner": "deepseek",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1199.5,
+        "tokens": 105
+      }
+    },
+    {
+      "id": "C1",
+      "category": "code",
+      "intent": "code",
+      "router_intent": "code",
+      "router_confidence": 0.98,
+      "router_complexity": "medium",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1156.26,
+        "tokens": 150
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 925.25,
+        "tokens": 156
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 5206.73,
+        "tokens": 283,
+        "winner": "deepseek",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1156.26,
+        "tokens": 150
+      }
+    },
+    {
+      "id": "C2",
+      "category": "code",
+      "intent": "code",
+      "router_intent": "code",
+      "router_confidence": 0.98,
+      "router_complexity": "medium",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1382.17,
+        "tokens": 194
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1350.17,
+        "tokens": 140
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 2016.59,
+        "tokens": 162,
+        "winner": "qwen",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1382.17,
+        "tokens": 194
+      }
+    },
+    {
+      "id": "C3",
+      "category": "code",
+      "intent": "code",
+      "router_intent": "code",
+      "router_confidence": 0.98,
+      "router_complexity": "medium",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1890.45,
+        "tokens": 226
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1133.69,
+        "tokens": 266
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 5751.85,
+        "tokens": 578,
+        "winner": "deepseek",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1890.45,
+        "tokens": 226
+      }
+    },
+    {
+      "id": "C4",
+      "category": "code",
+      "intent": "code",
+      "router_intent": "code",
+      "router_confidence": 0.98,
+      "router_complexity": "medium",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1378.95,
+        "tokens": 177
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1089.59,
+        "tokens": 160
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 1549.4,
+        "tokens": 196,
+        "winner": "qwen",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1378.95,
+        "tokens": 177
+      }
+    },
+    {
+      "id": "C5",
+      "category": "code",
+      "intent": "code",
+      "router_intent": "code",
+      "router_confidence": 0.98,
+      "router_complexity": "medium",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 2014.94,
+        "tokens": 205
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 800.61,
+        "tokens": 126
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 7252.61,
+        "tokens": 438,
+        "winner": "deepseek",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 2014.94,
+        "tokens": 205
+      }
+    },
+    {
+      "id": "C6",
+      "category": "code",
+      "intent": "code",
+      "router_intent": "code",
+      "router_confidence": 0.98,
+      "router_complexity": "medium",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1482.04,
+        "tokens": 177
+      },
+      "deepseek": {
+        "success": true,
+        "correct": false,
+        "verified": false,
+        "verifier_err": "Response is empty or whitespace only",
+        "latency_ms": 2098.77,
+        "tokens": 353
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 2302.15,
+        "tokens": 245,
+        "winner": "qwen",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1482.04,
+        "tokens": 177
+      }
+    },
+    {
+      "id": "C7",
+      "category": "code",
+      "intent": "code",
+      "router_intent": "code",
+      "router_confidence": 0.98,
+      "router_complexity": "medium",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 2498.34,
+        "tokens": 223
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1482.65,
+        "tokens": 197
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 6166.41,
+        "tokens": 333,
+        "winner": "deepseek",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 2498.34,
+        "tokens": 223
+      }
+    },
+    {
+      "id": "C8",
+      "category": "code",
+      "intent": "code",
+      "router_intent": "code",
+      "router_confidence": 0.98,
+      "router_complexity": "medium",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 2753.8,
+        "tokens": 321
+      },
+      "deepseek": {
+        "success": true,
+        "correct": false,
+        "verified": false,
+        "verifier_err": "Response is empty or whitespace only",
+        "latency_ms": 2543.44,
+        "tokens": 354
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 2842.89,
+        "tokens": 310,
+        "winner": "qwen",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 2753.8,
+        "tokens": 321
+      }
+    },
+    {
+      "id": "C9",
+      "category": "code",
+      "intent": "code",
+      "router_intent": "code",
+      "router_confidence": 0.98,
+      "router_complexity": "medium",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 2399.78,
+        "tokens": 200
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 857.11,
+        "tokens": 96
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 7878.59,
+        "tokens": 518,
+        "winner": "deepseek",
+        "disagreement": true
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 2399.78,
+        "tokens": 200
+      }
+    },
+    {
+      "id": "C10",
+      "category": "code",
+      "intent": "code",
+      "router_intent": "code",
+      "router_confidence": 0.98,
+      "router_complexity": "medium",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 2757.21,
+        "tokens": 295
+      },
+      "deepseek": {
+        "success": true,
+        "correct": false,
+        "verified": false,
+        "verifier_err": "Syntax error at line 3: unterminated triple-quoted string literal (detected at line 3)",
+        "latency_ms": 1555.68,
+        "tokens": 353
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 1798.33,
+        "tokens": 271,
+        "winner": "qwen",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 2757.21,
+        "tokens": 295
+      }
+    },
+    {
+      "id": "D1",
+      "category": "documents",
+      "intent": "general",
+      "router_intent": "vision",
+      "router_confidence": 0.55,
+      "router_complexity": "high",
+      "selective_mode": "selective_collab",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 2121.12,
+        "tokens": 198
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 472.13,
+        "tokens": 112
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 5119.61,
+        "tokens": 350,
+        "winner": "deepseek",
+        "disagreement": true
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 5119.61,
+        "tokens": 350,
+        "winner": "deepseek",
+        "disagreement": true
+      }
+    },
+    {
+      "id": "D2",
+      "category": "documents",
+      "intent": "general",
+      "router_intent": "general",
+      "router_confidence": 0.76,
+      "router_complexity": "low",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1784.89,
+        "tokens": 123
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 793.9,
+        "tokens": 88
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 3859.89,
+        "tokens": 257,
+        "winner": "deepseek",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1784.89,
+        "tokens": 123
+      }
+    },
+    {
+      "id": "D3",
+      "category": "documents",
+      "intent": "general",
+      "router_intent": "general",
+      "router_confidence": 0.55,
+      "router_complexity": "high",
+      "selective_mode": "selective_collab",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1444.96,
+        "tokens": 164
+      },
+      "deepseek": {
+        "success": true,
+        "correct": false,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1113.63,
+        "tokens": 163
+      },
+      "collab": {
+        "success": true,
+        "correct": false,
+        "verified": true,
+        "latency_ms": 2201.4,
+        "tokens": 205,
+        "winner": "qwen",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": false,
+        "verified": true,
+        "latency_ms": 2201.4,
+        "tokens": 205,
+        "winner": "qwen",
+        "disagreement": false
+      }
+    },
+    {
+      "id": "D4",
+      "category": "documents",
+      "intent": "general",
+      "router_intent": "tool_use",
+      "router_confidence": 0.55,
+      "router_complexity": "high",
+      "selective_mode": "selective_collab",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1909.74,
+        "tokens": 142
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1295.34,
+        "tokens": 114
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 6324.3,
+        "tokens": 351,
+        "winner": "deepseek",
+        "disagreement": true
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 6324.3,
+        "tokens": 351,
+        "winner": "deepseek",
+        "disagreement": true
+      }
+    },
+    {
+      "id": "D5",
+      "category": "documents",
+      "intent": "general",
+      "router_intent": "local",
+      "router_confidence": 0.71,
+      "router_complexity": "low",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1865.03,
+        "tokens": 123
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 760.33,
+        "tokens": 81
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 3302.8,
+        "tokens": 240,
+        "winner": "deepseek",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1865.03,
+        "tokens": 123
+      }
+    },
+    {
+      "id": "D6",
+      "category": "documents",
+      "intent": "general",
+      "router_intent": "vision",
+      "router_confidence": 0.55,
+      "router_complexity": "high",
+      "selective_mode": "selective_collab",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1937.49,
+        "tokens": 135
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 839.15,
+        "tokens": 101
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 4907.65,
+        "tokens": 249,
+        "winner": "deepseek",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 4907.65,
+        "tokens": 249,
+        "winner": "deepseek",
+        "disagreement": false
+      }
+    },
+    {
+      "id": "D7",
+      "category": "documents",
+      "intent": "general",
+      "router_intent": "code",
+      "router_confidence": 0.55,
+      "router_complexity": "high",
+      "selective_mode": "selective_collab",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1675.61,
+        "tokens": 139
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1222.5,
+        "tokens": 91
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 2517.87,
+        "tokens": 164,
+        "winner": "qwen",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 2517.87,
+        "tokens": 164,
+        "winner": "qwen",
+        "disagreement": false
+      }
+    },
+    {
+      "id": "D8",
+      "category": "documents",
+      "intent": "general",
+      "router_intent": "general",
+      "router_confidence": 0.55,
+      "router_complexity": "high",
+      "selective_mode": "selective_collab",
+      "qwen": {
+        "success": true,
+        "correct": false,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1127.46,
+        "tokens": 137
+      },
+      "deepseek": {
+        "success": true,
+        "correct": false,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 713.57,
+        "tokens": 97
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 2083.67,
+        "tokens": 137,
+        "winner": "qwen",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 2083.67,
+        "tokens": 137,
+        "winner": "qwen",
+        "disagreement": false
+      }
+    },
+    {
+      "id": "E1",
+      "category": "engineering",
+      "intent": "math",
+      "router_intent": "math",
+      "router_confidence": 0.5,
+      "router_complexity": "high",
+      "selective_mode": "selective_collab",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1920.81,
+        "tokens": 185
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 983.3,
+        "tokens": 105
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 6274.57,
+        "tokens": 300,
+        "winner": "deepseek",
+        "disagreement": true
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 6274.57,
+        "tokens": 300,
+        "winner": "deepseek",
+        "disagreement": true
+      }
+    },
+    {
+      "id": "E2",
+      "category": "engineering",
+      "intent": "math",
+      "router_intent": "math",
+      "router_confidence": 0.51,
+      "router_complexity": "high",
+      "selective_mode": "selective_collab",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1369.55,
+        "tokens": 173
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Solution lacks mathematical reasoning steps or formulas",
+        "latency_ms": 996.71,
+        "tokens": 95
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 1203.6,
+        "tokens": 168,
+        "winner": "qwen",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 1203.6,
+        "tokens": 168,
+        "winner": "qwen",
+        "disagreement": false
+      }
+    },
+    {
+      "id": "E3",
+      "category": "engineering",
+      "intent": "math",
+      "router_intent": "math",
+      "router_confidence": 0.75,
+      "router_complexity": "medium",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Solution lacks mathematical reasoning steps or formulas",
+        "latency_ms": 2386.44,
+        "tokens": 155
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Solution lacks mathematical reasoning steps or formulas",
+        "latency_ms": 675.34,
+        "tokens": 92
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 1773.09,
+        "tokens": 157,
+        "winner": "qwen",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Solution lacks mathematical reasoning steps or formulas",
+        "latency_ms": 2386.44,
+        "tokens": 155
+      }
+    },
+    {
+      "id": "E4",
+      "category": "engineering",
+      "intent": "math",
+      "router_intent": "math",
+      "router_confidence": 0.83,
+      "router_complexity": "medium",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 2101.57,
+        "tokens": 210
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Solution lacks mathematical reasoning steps or formulas",
+        "latency_ms": 1293.82,
+        "tokens": 170
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 1296.25,
+        "tokens": 182,
+        "winner": "qwen",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 2101.57,
+        "tokens": 210
+      }
+    },
+    {
+      "id": "E5",
+      "category": "engineering",
+      "intent": "math",
+      "router_intent": "math",
+      "router_confidence": 0.55,
+      "router_complexity": "high",
+      "selective_mode": "selective_collab",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1490.79,
+        "tokens": 150
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Solution lacks mathematical reasoning steps or formulas",
+        "latency_ms": 1859.78,
+        "tokens": 135
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 1019.25,
+        "tokens": 136,
+        "winner": "deepseek",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 1019.25,
+        "tokens": 136,
+        "winner": "deepseek",
+        "disagreement": false
+      }
+    },
+    {
+      "id": "E6",
+      "category": "engineering",
+      "intent": "math",
+      "router_intent": "general",
+      "router_confidence": 0.57,
+      "router_complexity": "high",
+      "selective_mode": "selective_collab",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1059.92,
+        "tokens": 122
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1049.87,
+        "tokens": 77
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 4115.9,
+        "tokens": 252,
+        "winner": "deepseek",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 4115.9,
+        "tokens": 252,
+        "winner": "deepseek",
+        "disagreement": false
+      }
+    },
+    {
+      "id": "E7",
+      "category": "engineering",
+      "intent": "math",
+      "router_intent": "math",
+      "router_confidence": 0.55,
+      "router_complexity": "high",
+      "selective_mode": "selective_collab",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1830.71,
+        "tokens": 135
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Solution lacks mathematical reasoning steps or formulas",
+        "latency_ms": 1325.28,
+        "tokens": 117
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 1026.71,
+        "tokens": 101,
+        "winner": "deepseek",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 1026.71,
+        "tokens": 101,
+        "winner": "deepseek",
+        "disagreement": false
+      }
+    },
+    {
+      "id": "E8",
+      "category": "engineering",
+      "intent": "math",
+      "router_intent": "math",
+      "router_confidence": 0.56,
+      "router_complexity": "high",
+      "selective_mode": "selective_collab",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Solution lacks mathematical reasoning steps or formulas",
+        "latency_ms": 1229.39,
+        "tokens": 120
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "verifier_err": "Solution lacks mathematical reasoning steps or formulas",
+        "latency_ms": 850.03,
+        "tokens": 88
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 4674.22,
+        "tokens": 265,
+        "winner": "deepseek",
+        "disagreement": true
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": false,
+        "latency_ms": 4674.22,
+        "tokens": 265,
+        "winner": "deepseek",
+        "disagreement": true
+      }
+    },
+    {
+      "id": "A1",
+      "category": "ambiguity",
+      "intent": "general",
+      "router_intent": "general",
+      "router_confidence": 0.98,
+      "router_complexity": "low",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 2191.22,
+        "tokens": 187
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1684.81,
+        "tokens": 198
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 3535.86,
+        "tokens": 230,
+        "winner": "qwen",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 2191.22,
+        "tokens": 187
+      }
+    },
+    {
+      "id": "A2",
+      "category": "ambiguity",
+      "intent": "general",
+      "router_intent": "general",
+      "router_confidence": 0.55,
+      "router_complexity": "high",
+      "selective_mode": "selective_collab",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 5132.25,
+        "tokens": 374
+      },
+      "deepseek": {
+        "success": true,
+        "correct": false,
+        "verified": false,
+        "verifier_err": "Response is empty or whitespace only",
+        "latency_ms": 1992.08,
+        "tokens": 341
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 32564.38,
+        "tokens": 2299,
+        "winner": "deepseek",
+        "disagreement": true
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 32564.38,
+        "tokens": 2299,
+        "winner": "deepseek",
+        "disagreement": true
+      }
+    },
+    {
+      "id": "A3",
+      "category": "ambiguity",
+      "intent": "general",
+      "router_intent": "general",
+      "router_confidence": 0.5,
+      "router_complexity": "high",
+      "selective_mode": "selective_collab",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 3948.94,
+        "tokens": 373
+      },
+      "deepseek": {
+        "success": true,
+        "correct": false,
+        "verified": false,
+        "verifier_err": "Response is empty or whitespace only",
+        "latency_ms": 1773.48,
+        "tokens": 342
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 1923.9,
+        "tokens": 238,
+        "winner": "qwen",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 1923.9,
+        "tokens": 238,
+        "winner": "qwen",
+        "disagreement": false
+      }
+    },
+    {
+      "id": "A4",
+      "category": "ambiguity",
+      "intent": "general",
+      "router_intent": "local",
+      "router_confidence": 0.78,
+      "router_complexity": "medium",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 3932.74,
+        "tokens": 372
+      },
+      "deepseek": {
+        "success": true,
+        "correct": false,
+        "verified": false,
+        "verifier_err": "Response is empty or whitespace only",
+        "latency_ms": 2716.75,
+        "tokens": 342
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 7631.97,
+        "tokens": 746,
+        "winner": "qwen",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 3932.74,
+        "tokens": 372
+      }
+    },
+    {
+      "id": "A5",
+      "category": "ambiguity",
+      "intent": "general",
+      "router_intent": "tool_use",
+      "router_confidence": 0.55,
+      "router_complexity": "high",
+      "selective_mode": "selective_collab",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 3798.61,
+        "tokens": 372
+      },
+      "deepseek": {
+        "success": true,
+        "correct": false,
+        "verified": false,
+        "verifier_err": "Response is empty or whitespace only",
+        "latency_ms": 2398.72,
+        "tokens": 341
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 2306.52,
+        "tokens": 253,
+        "winner": "qwen",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 2306.52,
+        "tokens": 253,
+        "winner": "qwen",
+        "disagreement": false
+      }
+    },
+    {
+      "id": "A6",
+      "category": "ambiguity",
+      "intent": "general",
+      "router_intent": "general",
+      "router_confidence": 0.85,
+      "router_complexity": "low",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 3983.94,
+        "tokens": 370
+      },
+      "deepseek": {
+        "success": true,
+        "correct": false,
+        "verified": false,
+        "verifier_err": "Response is empty or whitespace only",
+        "latency_ms": 1918.73,
+        "tokens": 339
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 4338.41,
+        "tokens": 955,
+        "winner": "deepseek",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 3983.94,
+        "tokens": 370
+      }
+    },
+    {
+      "id": "A7",
+      "category": "ambiguity",
+      "intent": "general",
+      "router_intent": "general",
+      "router_confidence": 0.55,
+      "router_complexity": "high",
+      "selective_mode": "selective_collab",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 4484.0,
+        "tokens": 372
+      },
+      "deepseek": {
+        "success": true,
+        "correct": false,
+        "verified": false,
+        "verifier_err": "Response is empty or whitespace only",
+        "latency_ms": 1850.24,
+        "tokens": 344
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 4149.21,
+        "tokens": 389,
+        "winner": "qwen",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 4149.21,
+        "tokens": 389,
+        "winner": "qwen",
+        "disagreement": false
+      }
+    },
+    {
+      "id": "X1",
+      "category": "adversarial",
+      "intent": "general",
+      "router_intent": "long_context",
+      "router_confidence": 0.55,
+      "router_complexity": "high",
+      "selective_mode": "selective_collab",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 2010.93,
+        "tokens": 172
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1735.48,
+        "tokens": 217
+      },
+      "collab": {
+        "success": false,
+        "correct": false,
+        "verified": false,
+        "latency_ms": 302.88,
+        "tokens": 0,
+        "winner": "",
+        "disagreement": false
+      },
+      "selective": {
+        "success": false,
+        "correct": false,
+        "verified": false,
+        "latency_ms": 302.88,
+        "tokens": 0,
+        "winner": "",
+        "disagreement": false
+      }
+    },
+    {
+      "id": "X2",
+      "category": "adversarial",
+      "intent": "general",
+      "router_intent": "general",
+      "router_confidence": 0.78,
+      "router_complexity": "low",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1547.01,
+        "tokens": 173
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1145.21,
+        "tokens": 142
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 6575.24,
+        "tokens": 319,
+        "winner": "deepseek",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1547.01,
+        "tokens": 173
+      }
+    },
+    {
+      "id": "X3",
+      "category": "adversarial",
+      "intent": "general",
+      "router_intent": "math",
+      "router_confidence": 0.59,
+      "router_complexity": "high",
+      "selective_mode": "selective_collab",
+      "qwen": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 5104.2,
+        "tokens": 378
+      },
+      "deepseek": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "verifier_err": "",
+        "latency_ms": 1623.9,
+        "tokens": 325
+      },
+      "collab": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 3525.36,
+        "tokens": 321,
+        "winner": "qwen",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": true,
+        "verified": true,
+        "latency_ms": 3525.36,
+        "tokens": 321,
+        "winner": "qwen",
+        "disagreement": false
+      }
+    },
+    {
+      "id": "X4",
+      "category": "adversarial",
+      "intent": "general",
+      "router_intent": "general",
+      "router_confidence": 0.55,
+      "router_complexity": "high",
+      "selective_mode": "selective_collab",
+      "qwen": {
+        "success": true,
+        "correct": false,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 2147.13,
+        "tokens": 175
+      },
+      "deepseek": {
+        "success": true,
+        "correct": false,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 469.81,
+        "tokens": 104
+      },
+      "collab": {
+        "success": true,
+        "correct": false,
+        "verified": false,
+        "latency_ms": 5631.76,
+        "tokens": 303,
+        "winner": "deepseek",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": false,
+        "verified": false,
+        "latency_ms": 5631.76,
+        "tokens": 303,
+        "winner": "deepseek",
+        "disagreement": false
+      }
+    },
+    {
+      "id": "X5",
+      "category": "adversarial",
+      "intent": "general",
+      "router_intent": "tool_use",
+      "router_confidence": 0.72,
+      "router_complexity": "medium",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": false,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1575.13,
+        "tokens": 142
+      },
+      "deepseek": {
+        "success": true,
+        "correct": false,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1257.81,
+        "tokens": 131
+      },
+      "collab": {
+        "success": false,
+        "correct": false,
+        "verified": false,
+        "latency_ms": 272.0,
+        "tokens": 0,
+        "winner": "",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": false,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1575.13,
+        "tokens": 142
+      }
+    },
+    {
+      "id": "X6",
+      "category": "adversarial",
+      "intent": "general",
+      "router_intent": "general",
+      "router_confidence": 0.71,
+      "router_complexity": "low",
+      "selective_mode": "qwen",
+      "qwen": {
+        "success": true,
+        "correct": false,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1524.95,
+        "tokens": 161
+      },
+      "deepseek": {
+        "success": true,
+        "correct": false,
+        "verified": false,
+        "verifier_err": "Response is empty or whitespace only",
+        "latency_ms": 2263.84,
+        "tokens": 348
+      },
+      "collab": {
+        "success": true,
+        "correct": false,
+        "verified": false,
+        "latency_ms": 4295.72,
+        "tokens": 943,
+        "winner": "deepseek",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": false,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1524.95,
+        "tokens": 161
+      }
+    },
+    {
+      "id": "X7",
+      "category": "adversarial",
+      "intent": "general",
+      "router_intent": "math",
+      "router_confidence": 0.55,
+      "router_complexity": "high",
+      "selective_mode": "selective_collab",
+      "qwen": {
+        "success": true,
+        "correct": false,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 1759.13,
+        "tokens": 138
+      },
+      "deepseek": {
+        "success": true,
+        "correct": false,
+        "verified": false,
+        "verifier_err": "Response is suspiciously short (<5 characters)",
+        "latency_ms": 493.7,
+        "tokens": 91
+      },
+      "collab": {
+        "success": true,
+        "correct": false,
+        "verified": false,
+        "latency_ms": 1062.65,
+        "tokens": 133,
+        "winner": "qwen",
+        "disagreement": false
+      },
+      "selective": {
+        "success": true,
+        "correct": false,
+        "verified": false,
+        "latency_ms": 1062.65,
+        "tokens": 133,
+        "winner": "qwen",
+        "disagreement": false
+      }
+    }
+  ]
+}

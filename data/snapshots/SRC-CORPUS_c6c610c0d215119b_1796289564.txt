@@ -1,0 +1,2 @@
+APEX Reward and GRPO Advantages
+RewardEngine computes weighted accuracy, quality, evidence, and generalization minus cost and violation penalties. Group relative advantages rank candidates without modifying model weights.

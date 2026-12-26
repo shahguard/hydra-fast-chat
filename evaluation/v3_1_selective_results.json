@@ -1,0 +1,16 @@
+{
+  "timestamp_utc": "2026-12-01T11:58:15Z",
+  "version": "3.1.0-rc1",
+  "route_distribution": {
+    "local_python": 0,
+    "qwen": 27,
+    "deepseek": 0,
+    "selective_collab": 23
+  },
+  "api_success_rate": 96.0,
+  "correctness_pct": 86.0,
+  "verification_pct": 56.0,
+  "avg_latency_ms": 3879.8,
+  "total_tokens": 15081,
+  "estimated_cost_usd": 0.0
+}

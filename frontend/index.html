@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HYDRA — Multi-Architecture Autonomous AI Platform</title>
+  <style>
+    :root {
+      --bg: #0b0f17; --panel: #131926; --panel-2: #1a2234; --border: #27324a;
+      --text: #e6edf7; --muted: #93a4c3; --accent: #3b82f6; --accent-2: #10b981;
+      --danger: #ef4444; --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); height: 100vh; display: flex; }
+    .sidebar { width: 280px; background: var(--panel); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 14px; gap: 12px; }
+    .brand { font-size: 18px; font-weight: 700; letter-spacing: 0.5px; display: flex; align-items: center; justify-content: space-between; }
+    .badge { font-size: 11px; background: rgba(59,130,246,0.18); color: #93c5fd; padding: 2px 8px; border-radius: 999px; border: 1px solid rgba(59,130,246,0.35); }
+    .main { flex: 1; display: flex; flex-direction: column; height: 100vh; }
+    .topbar { height: 56px; border-bottom: 1px solid var(--border); background: var(--panel); display: flex; align-items: center; justify-content: space-between; padding: 0 18px; gap: 12px; }
+    .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    select, input, button, textarea { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 13px; }
+    button { cursor: pointer; font-weight: 600; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.secondary { background: transparent; }
+    button.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .chat-area { flex: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .msg { max-width: 820px; padding: 12px 16px; border-radius: 12px; line-height: 1.5; white-space: pre-wrap; font-size: 14px; }
+    .msg.user { align-self: flex-end; background: #1e3a8a; border: 1px solid #2563eb; }
+    .msg.assistant { align-self: flex-start; background: var(--panel); border: 1px solid var(--border); }
+    .msg-meta { font-size: 11px; color: var(--muted); margin-top: 6px; }
+    .composer { border-top: 1px solid var(--border); background: var(--panel); padding: 14px 20px; display: flex; flex-direction: column; gap: 8px; }
+    .composer-row { display: flex; gap: 10px; }
+    .composer textarea { flex: 1; min-height: 48px; max-height: 140px; resize: vertical; }
+    .list { flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; }
+    .conv-item { padding: 8px 10px; border-radius: 8px; background: var(--panel-2); border: 1px solid transparent; cursor: pointer; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .conv-item:hover { border-color: var(--accent); color: var(--text); }
+    .section-title { font-size: 11px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-top: 6px; }
+    .auth-box { display: flex; flex-direction: column; gap: 6px; background: var(--panel-2); padding: 10px; border-radius: 8px; border: 1px solid var(--border); }
+    .footer-note { font-size: 11px; color: var(--muted); border-top: 1px solid var(--border); padding-top: 8px; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: none; align-items: center; justify-content: center; z-index: 20; }
+    .modal { width: 520px; max-width: 92vw; background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <span>HYDRA AI</span>
+      <span class="badge">v3.1</span>
+    </div>
+
+    <div id="authPanel" class="auth-box">
+      <div id="authStatus" style="font-size:12px;color:var(--muted);">Not signed in</div>
+      <input id="emailInput" type="email" placeholder="Email" />
+      <input id="passInput" type="password" placeholder="Password" />
+      <div style="display:flex;gap:6px;">
+        <button class="primary" style="flex:1" onclick="login()">Login</button>
+        <button class="secondary" style="flex:1" onclick="registerUser()">Register</button>
+      </div>
+    </div>
+
+    <button class="secondary" onclick="newConversation()">+ New Chat</button>
+    <div class="section-title">Conversations</div>
+    <div id="convList" class="list"></div>
+
+    <div class="section-title">Tools &amp; Agents</div>
+    <div style="display:flex;gap:6px;">
+      <select id="agentSelect" style="flex:1">
+        <option value="openhands">OpenHands (SWE)</option>
+        <option value="goose">Goose (Tools)</option>
+        <option value="opencode">OpenCode</option>
+        <option value="mcp">MCP Sandbox</option>
+      </select>
+      <button class="secondary" onclick="runAgent()">Run</button>
+    </div>
+    <button class="secondary" onclick="openSettings()">Settings &amp; API Keys</button>
+
+    <div class="footer-note">
+      HYDRA Multi-Architecture Platform &middot; LibreChat-compatible <code>/v1</code> API (LibreChat MIT attribution preserved).
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="controls">
+        <label style="font-size:12px;color:var(--muted);">Model:</label>
+        <select id="modelSelect">
+          <option value="hydra-auto">HYDRA Auto-Router</option>
+          <option value="llamacpp/Qwen3-1.7B-Instruct-Q4_K_M">Qwen3-1.7B GGUF (Local CPU)</option>
+          <option value="qwen/qwen/qwen3.8-flash">Qwen 3.8 Flash (Cloud)</option>
+          <option value="deepseek/deepseek/deepseek-v4.1-flash">DeepSeek V4.1 Flash (Cloud)</option>
+        </select>
+        <label style="font-size:12px;display:flex;align-items:center;gap:4px;">
+          <input type="checkbox" id="streamToggle" checked /> Stream
+        </label>
+        <label style="font-size:12px;display:flex;align-items:center;gap:4px;">
+          <input type="checkbox" id="collabToggle" /> Collaborate
+        </label>
+      </div>
+      <div id="quotaBadge" class="badge">Quota: --</div>
+    </header>
+
+    <section id="chatArea" class="chat-area">
+      <div class="msg assistant">
+        Welcome to <strong>HYDRA</strong>. Sign in or register on the left to start chatting with Qwen, DeepSeek, Inkling 2 Mini, and autonomous agents.
+      </div>
+    </section>
+
+    <footer class="composer">
+      <div class="composer-row">
+        <input type="file" id="fileUpload" accept=".txt,.md,.csv,.json" onchange="handleFileUpload(event)" style="max-width:210px;" />
+        <span id="fileStatus" style="font-size:12px;color:var(--muted);align-self:center;"></span>
+      </div>
+      <div class="composer-row">
+        <textarea id="promptInput" placeholder="Ask HYDRA to solve math, write code, analyze documents, or run agents..."></textarea>
+        <button id="sendBtn" class="primary" onclick="sendMessage()">Send</button>
+        <button id="stopBtn" class="danger" onclick="stopChat()" disabled>Stop</button>
+      </div>
+    </footer>
+  </main>
+
+  <div id="settingsModal" class="modal-bg">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <strong>User Settings &amp; API Keys</strong>
+        <button class="secondary" onclick="closeSettings()">Close</button>
+      </div>
+      <button class="primary" onclick="createApiKey()">Generate New HYDRA API Key</button>
+      <pre id="settingsOutput" style="background:var(--bg);padding:10px;border-radius:8px;font-size:12px;overflow:auto;max-height:220px;">Sign in to manage keys.</pre>
+    </div>
+  </div>
+
+  <script>
+    let token = localStorage.getItem('hydra_token') || '';
+    let convId = 'conv_' + Math.random().toString(36).slice(2, 10);
+    let uploadedContext = '';
+    let activeAbortCtrl = null;
+
+    function setGenerating(busy) {
+      document.getElementById('sendBtn').disabled = busy;
+      document.getElementById('stopBtn').disabled = !busy;
+    }
+
+    function stopChat() {
+      if (activeAbortCtrl) {
+        activeAbortCtrl.abort();
+      }
+    }
+
+    async function api(path, opts = {}) {
+      opts.headers = opts.headers || {};
+      if (token) opts.headers['Authorization'] = 'Bearer ' + token;
+      if (opts.body && !opts.headers['Content-Type']) opts.headers['Content-Type'] = 'application/json';
+      return fetch(path, opts);
+    }
+
+    async function refreshUser() {
+      if (!token) return;
+      const r = await api('/api/auth/me');
+      if (!r.ok) { token = ''; localStorage.removeItem('hydra_token'); return; }
+      const d = await r.json();
+      document.getElementById('authStatus').textContent = `${d.user.email} (${d.user.role} / ${d.user.tier})`;
+      document.getElementById('quotaBadge').textContent = `Quota: ${d.quota.used_today} / ${d.quota.daily_limit}`;
+      loadConversations();
+    }
+
+    async function registerUser() {
+      const email = document.getElementById('emailInput').value;
+      const password = document.getElementById('passInput').value;
+      const r = await api('/api/auth/register', { method: 'POST', body: JSON.stringify({ email, password }) });
+      const d = await r.json();
+      if (r.ok) { token = d.access_token; localStorage.setItem('hydra_token', token); refreshUser(); }
+      else alert(d.error || 'Registration failed');
+    }
+
+    async function login() {
+      const email = document.getElementById('emailInput').value;
+      const password = document.getElementById('passInput').value;
+      const r = await api('/api/auth/login', { method: 'POST', body: JSON.stringify({ email, password }) });
+      const d = await r.json();
+      if (r.ok) { token = d.access_token; localStorage.setItem('hydra_token', token); refreshUser(); }
+      else alert(d.error || 'Login failed');
+    }
+
+    function newConversation() {
+      convId = 'conv_' + Math.random().toString(36).slice(2, 10);
+      document.getElementById('chatArea').innerHTML = '';
+    }
+
+    async function loadConversations() {
+      const r = await api('/api/conversations');
+      if (!r.ok) return;
+      const d = await r.json();
+      const el = document.getElementById('convList');
+      el.innerHTML = '';
+      (d.conversations || []).forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'conv-item';
+        div.textContent = c.preview || c.conversation_id;
+        div.onclick = async () => {
+          convId = c.conversation_id;
+          const mr = await api('/api/conversations/' + convId);
+          const md = await mr.json();
+          const area = document.getElementById('chatArea');
+          area.innerHTML = '';
+          (md.messages || []).forEach(m => appendMsg(m.role, m.content, m.model));
+        };
+        el.appendChild(div);
+      });
+    }
+
+    function appendMsg(role, text, meta = '') {
+      const area = document.getElementById('chatArea');
+      const div = document.createElement('div');
+      div.className = 'msg ' + role;
+      div.textContent = text;
+      if (meta) {
+        const m = document.createElement('div');
+        m.className = 'msg-meta';
+        m.textContent = meta;
+        div.appendChild(m);
+      }
+      area.appendChild(div);
+      area.scrollTop = area.scrollHeight;
+      return div;
+    }
+
+    async function handleFileUpload(ev) {
+      const file = ev.target.files[0];
+      if (!file) return;
+      const text = await file.text();
+      uploadedContext = `\n[Attached File: ${file.name}]\n${text.slice(0, 6000)}`;
+      const r = await api('/api/files/extract', { method: 'POST', body: JSON.stringify({ content: text }) });
+      if (r.ok) {
+        const d = await r.json();
+        document.getElementById('fileStatus').textContent = `${file.name} (${d.count} items extracted)`;
+      } else {
+        document.getElementById('fileStatus').textContent = `${file.name} attached`;
+      }
+    }
+
+    async function sendMessage() {
+      if (!token) return alert('Please login or register first.');
+      if (activeAbortCtrl) return;
+      const input = document.getElementById('promptInput');
+      const text = input.value.trim();
+      if (!text) return;
+      const fullPrompt = uploadedContext ? (text + uploadedContext) : text;
+      uploadedContext = '';
+      document.getElementById('fileStatus').textContent = '';
+      input.value = '';
+      appendMsg('user', text);
+
+      const model = document.getElementById('modelSelect').value;
+      const stream = document.getElementById('streamToggle').checked;
+      const collaborate = document.getElementById('collabToggle').checked;
+      const payload = { model, stream: collaborate ? false : stream, collaborate, conversation_id: convId, messages: [{ role: 'user', content: fullPrompt }] };
+
+      activeAbortCtrl = new AbortController();
+      setGenerating(true);
+
+      if (payload.stream) {
+        const box = appendMsg('assistant', '...', model);
+        let acc = '';
+        try {
+          const r = await api('/v1/chat/completions', {
+            method: 'POST',
+            body: JSON.stringify(payload),
+            signal: activeAbortCtrl.signal,
+          });
+          if (!r.ok) { const e = await r.json(); box.textContent = 'Error: ' + (e.error || r.status); return; }
+          const reader = r.body.getReader();
+          const decoder = new TextDecoder();
+          while (true) {
+            const { value, done } = await reader.read();
+            if (done) break;
+            const lines = decoder.decode(value).split('\n');
+            for (const l of lines) {
+              if (!l.startsWith('data: ')) continue;
+              const dStr = l.slice(6).trim();
+              if (dStr === '[DONE]') continue;
+              try {
+                const j = JSON.parse(dStr);
+                if (j.error) acc += '\n[Error] ' + j.error;
+                const delta = j.choices?.[0]?.delta?.content || '';
+                if (delta) { acc += delta; box.textContent = acc; }
+              } catch {}
+            }
+          }
+          refreshUser();
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            box.textContent = (acc ? acc + '\n\n' : '') + '[Stopped by user]';
+          } else {
+            box.textContent = (acc ? acc + '\n\n' : '') + 'Error: ' + String(err);
+          }
+        } finally {
+          activeAbortCtrl = null;
+          setGenerating(false);
+        }
+      } else {
+        const box = appendMsg('assistant', 'Thinking...', model);
+        try {
+          const r = await api('/v1/chat/completions', {
+            method: 'POST',
+            body: JSON.stringify(payload),
+            signal: activeAbortCtrl.signal,
+          });
+          const d = await r.json();
+          if (!r.ok) box.textContent = 'Error: ' + (d.error || r.status);
+          else box.textContent = d.choices[0].message.content;
+          refreshUser();
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            box.textContent = '[Stopped by user]';
+          } else {
+            box.textContent = 'Error: ' + String(err);
+          }
+        } finally {
+          activeAbortCtrl = null;
+          setGenerating(false);
+        }
+      }
+    }
+
+    async function runAgent() {
+      if (!token) return alert('Please login first.');
+      if (activeAbortCtrl) return;
+      const agent = document.getElementById('agentSelect').value;
+      const task = document.getElementById('promptInput').value.trim() || 'Inspect workspace status';
+      activeAbortCtrl = new AbortController();
+      setGenerating(true);
+      const box = appendMsg('assistant', `[Agent: ${agent}] Running...`);
+      try {
+        const r = await api('/api/agents/run', {
+          method: 'POST',
+          body: JSON.stringify({ agent, task, read_only: true }),
+          signal: activeAbortCtrl.signal,
+        });
+        const d = await r.json();
+        box.textContent = `[Agent: ${agent} | mode=${d.mode}]\n${d.output || d.error}`;
+      } catch (err) {
+        if (err && err.name === 'AbortError') {
+          box.textContent = `[Agent: ${agent}] [Stopped by user]`;
+        } else {
+          box.textContent = `[Agent: ${agent}] Error: ` + String(err);
+        }
+      } finally {
+        activeAbortCtrl = null;
+        setGenerating(false);
+      }
+    }
+
+    async function openSettings() {
+      document.getElementById('settingsModal').style.display = 'flex';
+      if (!token) return;
+      const [kr, ur] = await Promise.all([api('/api/keys'), api('/api/usage')]);
+      const keys = kr.ok ? await kr.json() : {};
+      const usage = ur.ok ? await ur.json() : {};
+      document.getElementById('settingsOutput').textContent = JSON.stringify({ usage, keys }, null, 2);
+    }
+    function closeSettings() { document.getElementById('settingsModal').style.display = 'none'; }
+    async function createApiKey() {
+      const r = await api('/api/keys', { method: 'POST', body: JSON.stringify({ label: 'ui-key' }) });
+      if (r.ok) document.getElementById('settingsOutput').textContent = JSON.stringify(await r.json(), null, 2);
+    }
+    refreshUser();
+  </script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+# OpenCode + HYDRA — Dependencies
+# Install: pip install -r requirements.txt
+
+# ── Core ──
+python-dotenv>=1.0.0
+httpx>=0.28.0
+openai>=2.0.0
+pydantic>=2.0.0
+pydantic-settings>=2.0.0
+
+# ── LangGraph (HYDRA Router) ──
+langgraph>=1.2.0
+langchain-core>=1.4.0
+
+# ── Vector Store / Embeddings ──
+chromadb>=1.5.0
+numpy>=2.0.0
+
+# ── Training (QLoRA / Phase 3) ──
+torch>=2.0.0
+transformers>=4.30.0
+datasets>=2.0.0
+accelerate>=0.20.0
+peft>=0.5.0
+bitsandbytes>=0.40.0
+sentencepiece>=0.1.99
+protobuf>=3.20.0
+
+# ── Tokenization ──
+tiktoken>=0.5.0
+tokenizers>=0.15.0
+
+# ── Utilities ──
+tqdm>=4.60.0
+requests>=2.28.0
+typing-extensions>=4.5.0
+PyYAML>=6.0
+jsonschema>=4.0.0
+rich>=13.0.0
+typer>=0.9.0
+
+# ── Server (MCP, if needed) ──
+uvicorn>=0.20.0
+anyio>=4.0.0

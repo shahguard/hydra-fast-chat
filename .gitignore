@@ -1,0 +1,57 @@
+# OpenCode + HYDRA — .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+*.egg
+.venv/
+venv/
+env/
+
+# Environment
+.env
+*.local
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Data (generated & runtime databases)
+data/synthetic_train/
+data/chroma_db/
+data/*.db
+data/tasks/
+data/evaluation/eval_run_*.json
+backups/
+
+# Model files & local binaries (large binaries)
+/models/
+/bin/
+unsloth/**/*.gguf
+unsloth/**/huggingface/
+*.gguf
+
+# Logs
+*.log
+heman.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Temp
+*.patch
+
+# HYDRA Engine v1.1 / Book Learning / Local Teacher Auth
+data/engine_books.db
+data/engine_library.db
+data/engine_memory.db
+data/.teacher_pin.json
+uploads/
+reports/book_*.json

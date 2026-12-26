@@ -1,0 +1,101 @@
+{
+  "timestamp_utc": "2026-12-01T14:27:55Z",
+  "v31_baseline": {
+    "task_success_pct": 50.0,
+    "independently_verified_pct": 0.0,
+    "avg_latency_ms": 3326.0,
+    "tasks": [
+      {
+        "id": "CMP-1",
+        "cat": "coding",
+        "correct": false,
+        "verified_independently": false,
+        "latency_ms": 4491.58
+      },
+      {
+        "id": "CMP-2",
+        "cat": "repo_understanding",
+        "correct": false,
+        "verified_independently": false,
+        "latency_ms": 4646.54
+      },
+      {
+        "id": "CMP-3",
+        "cat": "math_counterexample",
+        "correct": true,
+        "verified_independently": false,
+        "latency_ms": 2594.3
+      },
+      {
+        "id": "CMP-4",
+        "cat": "research_citation",
+        "correct": false,
+        "verified_independently": false,
+        "latency_ms": 3163.79
+      },
+      {
+        "id": "CMP-5",
+        "cat": "contradiction",
+        "correct": true,
+        "verified_independently": false,
+        "latency_ms": 2554.26
+      },
+      {
+        "id": "CMP-6",
+        "cat": "abstention",
+        "correct": true,
+        "verified_independently": false,
+        "latency_ms": 2505.82
+      }
+    ]
+  },
+  "v32_complete": {
+    "task_success_pct": 66.7,
+    "independently_verified_pct": 66.7,
+    "avg_latency_ms": 5922.2,
+    "tasks": [
+      {
+        "id": "CMP-1",
+        "cat": "coding",
+        "correct": true,
+        "verified_independently": true,
+        "latency_ms": 5000.57
+      },
+      {
+        "id": "CMP-2",
+        "cat": "repo_understanding",
+        "correct": true,
+        "verified_independently": true,
+        "latency_ms": 5849.38
+      },
+      {
+        "id": "CMP-3",
+        "cat": "math_counterexample",
+        "correct": true,
+        "verified_independently": true,
+        "latency_ms": 3726.1
+      },
+      {
+        "id": "CMP-4",
+        "cat": "research_citation",
+        "correct": false,
+        "verified_independently": false,
+        "latency_ms": 6912.97
+      },
+      {
+        "id": "CMP-5",
+        "cat": "contradiction",
+        "correct": false,
+        "verified_independently": false,
+        "latency_ms": 9577.52
+      },
+      {
+        "id": "CMP-6",
+        "cat": "abstention",
+        "correct": true,
+        "verified_independently": true,
+        "latency_ms": 4466.76
+      }
+    ]
+  }
+}

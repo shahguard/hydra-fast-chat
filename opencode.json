@@ -1,0 +1,68 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "version": "1.0.0",
+  "name": "OpenCode",
+  "description": "Zero-cost Claude Code Wrapper + OpenRouter Redirect Engine",
+  "model": "opencode/minimax-m3-free",
+  "settings": {
+    "env": {
+      "ANTHROPIC_BASE_URL": "https://openrouter.ai/api",
+      "ANTHROPIC_API_KEY": "",
+      "ANTHROPIC_AUTH_TOKEN": "sk-or-v1-YOUR_FREE_OPENROUTER_KEY",
+      "CLAUDE_CODE_SKIP_FAST_MODE_ORG_CHECK": "1",
+      "CLAUDE_CODE_MODEL": "qwen/qwen-2.5-coder-32b:free"
+    }
+  },
+  "model_routing": {
+    "default": {
+      "model": "qwen/qwen-2.5-coder-32b:free",
+      "purpose": "Core agentic execution and file writing",
+      "provider": "OpenRouter"
+    },
+    "reasoning": {
+      "model": "deepseek/deepseek-r1:free",
+      "purpose": "Complex architecture evaluation",
+      "provider": "OpenRouter"
+    },
+    "fast": {
+      "model": "google/gemini-2.5-flash:free",
+      "purpose": "Token counting, summaries, and minor diagnostics",
+      "provider": "OpenRouter"
+    }
+  },
+  "heman": {
+    "enabled": true,
+    "schedule": "daily",
+    "time": "06:00",
+    "steps": [
+      "check_token_quota",
+      "validate_configuration",
+      "evict_caches",
+      "rebuild_workspace_maps"
+    ],
+    "platform": {
+      "windows": "scheduled_task",
+      "macos": "launchd",
+      "linux": "cron"
+    },
+    "retry_on_failure": {
+      "enabled": true,
+      "interval_minutes": 5,
+      "max_retries": 3
+    }
+  },
+  "version_history": {
+    "1.0.0": {
+      "date": "2026-06-24",
+      "changes": [
+        "Initial release",
+        "Claude Code -> OpenRouter proxy configuration",
+        "Heman daily maintenance daemon",
+        "Model routing table for default/reasoning/fast slots",
+        "Cache eviction and workspace rebuild",
+        "Windows Scheduled Task support",
+        "macOS/Linux cron job support"
+      ]
+    }
+  }
+}

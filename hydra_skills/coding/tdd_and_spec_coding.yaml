@@ -1,0 +1,14 @@
+name: tdd_and_spec_coding
+description: Superpowers-adapted Test-Driven Development and specification-first coding workflow.
+activation_conditions: ["write", "implement", "function", "feature", "tdd", "code", "refactor"]
+required_inputs: ["user_request", "workspace_root"]
+instructions: |
+  1. Clarify requirements and assumptions before editing code.
+  2. Write or identify an acceptance test reproducing the target behavior first.
+  3. Implement the minimal, clean change without modifying unrelated modules.
+  4. Run focused tests and regression checks; never claim success from code generation alone.
+available_tools: ["semantic_code", "sandboxed_python_runner", "context7_docs"]
+safety_restrictions: ["Do not execute unapproved mutations in read_only mode", "Keep credentials out of code"]
+expected_output: "Tested implementation with passing unit/acceptance test output."
+verification_procedure: "Run ast.parse and execute_python_sandboxed / pytest / unittest on the generated code."
+test_cases: ["Write a Python function def gcd(a, b) with assertions"]

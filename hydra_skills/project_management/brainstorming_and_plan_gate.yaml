@@ -1,0 +1,12 @@
+name: brainstorming_and_plan_gate
+description: Superpowers brainstorming + Fable5 plan-gate and TaskLedger execution discipline.
+activation_conditions: ["plan", "design", "architecture", "brainstorm", "breakdown", "roadmap", "subtask"]
+required_inputs: ["objective"]
+instructions: |
+  Understand objective, surface assumptions and alternatives, break into independently testable subtasks
+  with explicit acceptance criteria, and enforce plan-gate before execution.
+available_tools: ["task_ledger", "semantic_code"]
+safety_restrictions: ["Never mark a task VERIFIED without concrete evidence"]
+expected_output: "Approved TaskLedger with subtasks, acceptance criteria, and assigned agents."
+verification_procedure: "Validate plan_gate() passes and all subtasks have non-empty acceptance_criteria."
+test_cases: ["Create TaskLedger for multi-step feature implementation"]

@@ -1,0 +1,15 @@
+Evaluate the definite integral of x^2 * sin(x) from 0 to pi using integration by parts.
+Calculate the eigenvalues and corresponding eigenvectors for this 3x3 symmetric matrix.
+Solve the system of quadratic equations 2x^2 + 5y = 33 and x - y = 2.
+Derive the second moment of area (moment of inertia) for an asymmetric I-beam section.
+Convert 3500 millimeters and 2400 millimeters into inches and calculate the area in square feet.
+Compute the standard normal distribution cumulative probability P(Z < 1.96).
+Determine the maximum shear stress and principal normal stresses using Mohr's Circle.
+Calculate the structural deflection of a simply supported beam under a central concentrated point load.
+Compute the total thermal U-value and overall heat transfer coefficient for a triple glazed window unit.
+Find the perimeter and area of a regular decagon with an edge length of 450 millimeters.
+Solve the second-order linear ordinary differential equation y'' + 4y' + 4y = 0.
+Calculate the total weight in kilograms of a 12mm thick float glass pane measuring 4.2m by 2.8m.
+Determine the critical Euler buckling capacity of a hollow circular steel column with fixed ends.
+Compute the resultant force vector and direction angle from three concurrent coplanar vectors.
+Convert a hydrostatic pressure of 45 kilopascals to pounds per square inch (psi).

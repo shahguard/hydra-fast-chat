@@ -1,0 +1,44 @@
+architecture:
+  type: hybrid
+  intelligence_controllers: 1
+  primary_model: qwen
+  specialist_models:
+    - deepseek
+
+models:
+  primary:
+    name: qwen
+    path: models/Qwen3-1.7B-Q4_K_M.gguf
+    quantization: Q4_K_M
+    context_length: 2048
+    estimated_ram_gb: 1.8
+
+  specialist:
+    name: deepseek
+    path: models/deepseek-specialist.gguf
+    quantization: Q4_K_M
+    context_length: 2048
+    estimated_ram_gb: 2.2
+    enabled: true
+    required: false
+
+runtime:
+  engine: llama-server
+  server_binary: bin/llama-server.exe
+  host: 127.0.0.1
+  port: 8080
+  threads: 4
+  gpu_layers: 0
+  residency: sequential
+  max_concurrent_models: 1
+  automatic_downloads: false
+  missing_specialist_behavior: mock_in_tests_only
+  preserve_task_state: true
+  fallback_to_primary: true
+
+resources:
+  memory_monitoring: true
+  reserve_ram_gb: 1.0
+  allow_dual_residency: false
+  context_length: 2048
+  concurrent_inference: false

@@ -1,0 +1,127 @@
+# HYDRA Intent Routing Domain Definitions & Semantic Boundaries
+# Phase 5.5 Architectural Specification
+
+version: "2.0"
+last_updated: "2026-08-27"
+
+domains:
+  math:
+    description: >
+      Problems whose primary objective requires mathematical reasoning, numerical
+      evaluations, equations, proofs, symbolic manipulation, unit conversions,
+      geometric calculations, or structural formulas.
+    positive_examples:
+      - "Derive the quadratic formula solutions for 3x^2 - 14x + 8 = 0"
+      - "Convert 45.8 square meters into square feet and square inches"
+      - "Calculate the eigen decomposition and determinants of this 4x4 matrix"
+      - "Compute the hydrostatic pressure on a glass panel at 15 meters depth"
+    negative_examples:
+      - "Write a Python function to sort a list of numbers" # -> code
+      - "Extract the width and height numbers from this blueprint scan" # -> vision / tool_use
+      - "How many pages are in this PDF document?" # -> general / tool_use
+    boundary_cases:
+      - "Write a script to compute the Fibonacci sequence" # Boundary: code with math topic -> code
+      - "Calculate total glass area from an architectural drawing" # Boundary: vision input + math -> vision (primary), math (secondary)
+
+  code:
+    description: >
+      Tasks whose primary objective is software engineering, program generation,
+      syntax debugging, refactoring, algorithms, script automation, API implementations,
+      or language-specific AST analysis.
+    positive_examples:
+      - "Implement a thread-safe LRU cache in Rust with O(1) get and put"
+      - "Refactor this React component from class-based to functional hooks"
+      - "Fix the IndexError in this binary search implementation"
+      - "Write an async worker pool in Python using asyncio.Queue"
+    negative_examples:
+      - "Explain how a computer microprocessor executes machine code instructions" # -> general
+      - "Execute 'pytest tests/' and check if files are missing" # -> tool_use
+      - "Calculate the asymptotic Big-O runtime of matrix multiplication" # -> math
+    boundary_cases:
+      - "Automate cleaning up duplicate log files on disk using Python" # Boundary: tool action + code -> code (primary), tool_use (secondary)
+      - "Build a script to analyze OCR text" # Boundary: code (primary), vision (secondary)
+
+  long_context:
+    description: >
+      Tasks requiring semantic synthesis, cross-referencing, multi-file analysis,
+      or reasoning over large repositories, multi-document corpora, extensive transcripts,
+      or massive log collections that exceed standard short context windows.
+    positive_examples:
+      - "Synthesize the architectural differences across all 15 specification documents"
+      - "Review the entire 200-page engineering contract for liability indemnity clauses"
+      - "Compare the customer feedback across these 80 transcribed interview sessions"
+      - "Find where the authentication token lifecycle is handled across the entire codebase"
+    negative_examples:
+      - "Summarize this 2-paragraph email announcement" # -> general
+      - "Search for the word 'TODO' in main.py" # -> tool_use
+      - "Parse this single JSON object and print the key names" # -> code / tool_use
+    boundary_cases:
+      - "Read through all 50 module files and write unit tests for each" # Boundary: long_context + code -> long_context (primary), code (secondary)
+      - "Find an error in a 10,000-line log dump" # Boundary: long_context (primary), tool_use (secondary)
+
+  local:
+    description: >
+      Tasks where the primary constraint or requirement is local, sovereign, air-gapped,
+      or confidential execution on the local host without transferring data or tokens
+      to external cloud endpoints or third-party APIs.
+    positive_examples:
+      - "Analyze these confidential patient biometric records without sending data to the cloud"
+      - "Run this inference task strictly on the local GPU machine without external networking"
+      - "Process these proprietary corporate financial ledgers entirely inside this air-gapped enclave"
+      - "Execute this query locally using the offline on-device model"
+    negative_examples:
+      - "Calculate the sales tax on a $500 purchase" # -> math
+      - "Search Google for the latest Python documentation" # -> tool_use
+      - "What is the capital of Australia?" # -> general
+    boundary_cases:
+      - "Confidential architectural drawing analysis" # Dual nature: task is vision/math, constraint is local_only.
+
+  vision:
+    description: >
+      Tasks whose primary input, extraction, or required reasoning depends on images,
+      architectural blueprints, structural drawings, diagrams, charts, photographs,
+      or visual geometry.
+    positive_examples:
+      - "Extract the window schedule dimensions and glass callouts from this elevation PDF scan"
+      - "Identify the shear wall placements in this architectural CAD floor plan"
+      - "Analyze the stress distribution heatmap and report high-risk fracture zones"
+      - "Read the handwritten annotations and dimensions marked on this construction site photo"
+    negative_examples:
+      - "Describe the history of architectural drawing techniques in the Renaissance" # -> general
+      - "Calculate the volume of a 3000mm x 2000mm x 12mm glass pane" # -> math (pure text numbers)
+      - "Write a Python script that uses OpenCV to rotate an image" # -> code
+    boundary_cases:
+      - "Read a structural blueprint and calculate total glass load" # Boundary: vision (primary), math (secondary)
+
+  tool_use:
+    description: >
+      Tasks requiring system interaction, filesystem mutations, external CLI commands,
+      MCP tools, API web queries, or deterministic environmental execution.
+    positive_examples:
+      - "Search the workspace directory for all files matching '*.config.json' and list them"
+      - "Run git diff between branch feature-xyz and main and export the patch"
+      - "Create a new directory named 'exports/2026' and move all PDF schedules into it"
+      - "Inspect the running system background tasks and terminate task #402"
+    negative_examples:
+      - "Explain how the git rebase command works conceptually" # -> general
+      - "Write a bash script to backup databases" # -> code (writing code vs executing)
+      - "Calculate 15% discount on $450" # -> math
+    boundary_cases:
+      - "Search files for a regex pattern and refactor matching functions" # Boundary: tool_use (primary), code (secondary)
+
+  general:
+    description: >
+      Broad conceptual, informational, linguistic, creative, or explanatory queries
+      that do not require specialized deterministic tools, code execution, vision extraction,
+      or mathematical derivation.
+    positive_examples:
+      - "Explain the difference between thermal tempering and chemical strengthening in architectural glass"
+      - "Draft a polite email to a client explaining a 3-day project milestone delay"
+      - "What are the primary building codes governing high-rise facade engineering in seismic zones?"
+      - "Summarize the key principles of modern minimalist interior design"
+    negative_examples:
+      - "Calculate 2500 * 1200 * 2.5 * 0.000001" # -> math
+      - "Debug this segmentation fault in memory_allocator.c" # -> code
+      - "Scan this image and extract the door numbers" # -> vision
+    boundary_cases:
+      - "Explain the math behind structural beam deflection formulas" # Boundary: conceptual explanation of math -> general or math depending on derivation request.

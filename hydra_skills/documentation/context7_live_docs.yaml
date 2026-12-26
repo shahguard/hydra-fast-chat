@@ -1,0 +1,12 @@
+name: context7_live_docs
+description: Retrieve versioned library documentation via Context7 with graceful offline fallback.
+activation_conditions: ["documentation", "docs", "api reference", "library", "version", "context7", "sdk"]
+required_inputs: ["library_name", "topic"]
+instructions: |
+  Resolve library identifier, retrieve current docs with version metadata, and verify generated code against the API.
+  Preserve source version context; fall back gracefully when Context7 is unavailable.
+available_tools: ["context7_docs"]
+safety_restrictions: ["Do not assume retrieved docs are infallible; verify against installed package version"]
+expected_output: "Versioned API reference snippets with source provenance."
+verification_procedure: "Verify imported symbols exist in local .venv package."
+test_cases: ["Resolve httpx or langgraph documentation"]

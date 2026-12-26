@@ -1,0 +1,31 @@
+{
+  "session_id": "APEX-RETRIEVAL-001",
+  "goal_id": "HYDRA-APEX-RET-001",
+  "benchmark_id": "BM-APEX-RET",
+  "benchmark_version": "1.0",
+  "baseline_score": 0.34,
+  "best_score": 0.9333,
+  "improvement": 0.5933,
+  "experiments_completed": 2,
+  "experiments_failed": 0,
+  "research_sources_used": 1,
+  "best_candidate": "CAND-0B0CAE83",
+  "validation_passed": true,
+  "hidden_evaluation_completed": true,
+  "hidden_score": 0.6,
+  "model_weights_updated": false,
+  "group_advantages": [
+    -1.0,
+    1.0
+  ],
+  "resource_usage": {
+    "peak_ram_gb": 7.12,
+    "runtime_seconds": 2.34
+  },
+  "known_limitations": [
+    "Model-weight GRPO/LoRA training is not invoked in APEX v1.0; improvement is via cognitive & experimental strategy selection."
+  ],
+  "next_research_questions": [
+    "How can Improve local document retrieval improve on retrieval: strategy naive_exact_phrase scored 0.34?"
+  ]
+}

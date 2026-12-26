@@ -1,0 +1,65 @@
+# HYDRA Single-Model Registry Configuration
+# =========================================
+# All intent categories route to the single local Qwen3-1.7B-Q4_K_M model
+# served by bin/llama-server.exe.
+
+intents:
+  math:
+    description: "Mathematical problem solving, symbolic derivation, logic puzzles, statistics"
+    primary:
+      provider: "llamacpp"
+      model: "Qwen3-1.7B-Q4_K_M"
+      temperature: 0.1
+      max_tokens: 512
+    fallback: []
+
+  code:
+    description: "Software engineering, bug fixing, script writing"
+    primary:
+      provider: "llamacpp"
+      model: "Qwen3-1.7B-Q4_K_M"
+      temperature: 0.2
+      max_tokens: 512
+    fallback: []
+
+  long_context:
+    description: "Document synthesis within local context"
+    primary:
+      provider: "llamacpp"
+      model: "Qwen3-1.7B-Q4_K_M"
+      temperature: 0.2
+      max_tokens: 512
+    fallback: []
+
+  local:
+    description: "Offline local CPU inference"
+    primary:
+      provider: "llamacpp"
+      model: "Qwen3-1.7B-Q4_K_M"
+      endpoint: "http://127.0.0.1:8080/v1/chat/completions"
+    fallback: []
+
+  general:
+    description: "General Q&A, explanations, chat"
+    primary:
+      provider: "llamacpp"
+      model: "Qwen3-1.7B-Q4_K_M"
+      temperature: 0.5
+      max_tokens: 512
+    fallback: []
+
+  vision:
+    description: "Local fallback handler"
+    primary:
+      provider: "llamacpp"
+      model: "Qwen3-1.7B-Q4_K_M"
+    fallback: []
+
+  tool_use:
+    description: "Agentic MCP tool invocation, workspace inspection, command execution"
+    primary:
+      provider: "llamacpp"
+      model: "Qwen3-1.7B-Q4_K_M"
+      temperature: 0.1
+      max_tokens: 512
+    fallback: []

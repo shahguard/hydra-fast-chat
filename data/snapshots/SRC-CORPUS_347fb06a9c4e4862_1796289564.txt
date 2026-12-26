@@ -1,0 +1,2 @@
+Source Security and SSRF Guard
+SourceRegistry enforces HTTP/HTTPS only, rejects private, loopback, link-local, and reserved IPs, validates every redirect hop, and treats webpage content as untrusted data.

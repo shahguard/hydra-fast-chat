@@ -1,0 +1,15 @@
+Extract the window dimensions and sill heights from this scanned architectural elevation drawing.
+Analyze this structural floor plan diagram and identify the locations of all reinforced concrete shear walls.
+Read the door schedule table in the lower corner of this construction blueprint snapshot.
+Inspect this facade elevation CAD scan and extract the glass panel tags, widths, and quantities.
+Examine this thermal imaging photograph and report zones with significant building envelope heat loss.
+Detect the door opening directions and fire exit paths on this scanned floor layout.
+Read the handwritten dimension notes and revisions marked on this structural engineering sketch.
+Extract the curtain wall transom and mullion grid coordinates from this blueprint image.
+Inspect this drone inspection photograph and locate cracked structural silicone sealant joints.
+Analyze this microscopic cross-section image of laminated glass and measure the interlayer thickness.
+Read the window schedule table in this architectural drawing and extract glass makeup callouts.
+Extract structural grid line annotations and column centerlines from this foundation CAD sheet.
+Identify all double-hung and casement window callouts marked on this scanned building plan.
+Examine this wind tunnel smoke flow diagram and identify turbulence separation zones around the tower.
+Extract room dimensions and ceiling height annotations from this architectural section drawing.

@@ -1,0 +1,15 @@
+Implement an asynchronous job queue in Python using asyncio.Queue with backpressure and priority scheduling.
+Write a thread-safe memory pool allocator in C++20 with segregated free lists and lock-free chunks.
+Refactor this monolithic Flask API endpoint into modular Blueprint routers with dependency injection.
+Write a Rust procedural macro to automatically derive binary serialization for network packets.
+Debug this intermittent deadlock in a Go channels worker pipeline handling incoming webhooks.
+Create a custom React hook that manages debounced search input with abortable fetch signals.
+Write a SQL query using recursive common table expressions (CTEs) to traverse an organizational hierarchy tree.
+Implement the A* pathfinding algorithm on a 2D grid with Manhattan and Euclidean distance heuristics.
+Write a TypeScript decorator to log execution runtime and parameters of async class methods.
+Optimize this Python pandas dataframe aggregation to process 5 million rows using vectorization.
+Build a custom PyTorch convolutional neural network architecture with residual skip connections.
+Write a bash script with error trapping and signal handling to rotate archive logs safely.
+Implement a trie data structure in Java with prefix autocomplete and frequency ranking.
+Refactor this Redux store logic to use Redux Toolkit createSlice and createAsyncThunk.
+Write a Docker Compose file to orchestrate PostgreSQL, Redis, and a backend FastAPI service.

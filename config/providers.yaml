@@ -1,0 +1,25 @@
+# HYDRA Single-Model Local Provider Configuration
+# ==============================================
+# Consolidated to the single local CPU GGUF model via llama-server.exe.
+
+providers:
+  llamacpp:
+    display_name: "Qwen3-1.7B-Q4_K_M (Local CPU llama.cpp)"
+    architecture: "local_cpu_gguf"
+    license: "Apache-2.0 (Qwen3) + MIT (llama.cpp)"
+    default_model: "Qwen3-1.7B-Q4_K_M"
+    local:
+      server_endpoint: "http://127.0.0.1:8080/v1/chat/completions"
+      default_model_path: "models/Qwen3-1.7B-Q4_K_M.gguf"
+      threads: 4
+    models:
+      "Qwen3-1.7B-Q4_K_M":
+        context_window: 2048
+        max_output_tokens: 512
+        supports_streaming: true
+        supports_tools: true
+        supports_vision: false
+        cost_per_1m_in: 0.0
+        cost_per_1m_out: 0.0
+        avg_latency_ms: 2500
+        strengths: ["local", "general", "math", "code", "tool_use"]

@@ -1,0 +1,14 @@
+name: systematic_debugging
+description: Superpowers-adapted root-cause debugging workflow.
+activation_conditions: ["debug", "bug", "error", "traceback", "failing", "fix", "crash"]
+required_inputs: ["error_log_or_symptom", "workspace_root"]
+instructions: |
+  1. Reproduce the exact failure first.
+  2. Inspect logs, stack traces, and relevant definitions via SemanticCodeEngine.
+  3. Identify the root cause before editing.
+  4. Apply a minimal fix, verify against the original failure, and run regression tests.
+available_tools: ["semantic_code", "sandboxed_python_runner"]
+safety_restrictions: ["Do not mask errors with silent try/except blocks"]
+expected_output: "Root-cause explanation, minimal fix, and verified reproduction test."
+verification_procedure: "Re-run the failing test and confirm exit code 0."
+test_cases: ["Reproduce HTTP 413 unhandled ValueError and verify fix"]

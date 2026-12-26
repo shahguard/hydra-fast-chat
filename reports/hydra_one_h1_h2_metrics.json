@@ -1,0 +1,83 @@
+{
+  "escalation": {
+    "route": "primary_then_specialist",
+    "task_type": "specialist_requested",
+    "reason": "Explicit specialist escalation requested."
+  },
+  "primary_initial_load": {
+    "role": "primary",
+    "name": "qwen",
+    "pid": 7128,
+    "port": 18083,
+    "load_time_ms": 2182.85,
+    "ram_mb": 1899.97,
+    "host_ram_pct": 88.0
+  },
+  "primary_inference": {
+    "latency_ms": 3956.94,
+    "ram_mb": 1909.45,
+    "tokens": 34
+  },
+  "switch": {
+    "residency_mode": "SEQUENTIAL_SWITCH",
+    "mem_before_unload": {
+      "total_gb": 7.881,
+      "avail_gb": 1.045,
+      "used_gb": 6.836,
+      "load_pct": 86.0
+    },
+    "primary_unload": {
+      "unloaded": true,
+      "unload_time_ms": 282.23,
+      "pid": 7128,
+      "exited": true
+    },
+    "mem_after_unload": {
+      "total_gb": 7.881,
+      "avail_gb": 2.96,
+      "used_gb": 4.921,
+      "load_pct": 62.0
+    },
+    "specialist_budget": {
+      "allowed": true,
+      "mode": "SEQUENTIAL_SWITCH",
+      "available_ram_gb": 2.96,
+      "required_ram_gb": 2.8,
+      "memory_pressure": false,
+      "reason": "avail=2.96GB, est_model=1.8GB, reserve=1.0GB, load=62.0%"
+    },
+    "specialist_load": {
+      "role": "specialist",
+      "name": "deepseek",
+      "pid": 6792,
+      "port": 18083,
+      "load_time_ms": 2374.84,
+      "ram_mb": 1900.38,
+      "host_ram_pct": 84.0
+    },
+    "specialist_exec": {
+      "is_mock": false,
+      "latency_ms": 13702.04,
+      "ram_mb": 1919.9
+    },
+    "specialist_unload": {
+      "unloaded": true,
+      "unload_time_ms": 255.0,
+      "pid": 6792,
+      "exited": true
+    },
+    "primary_restored": {
+      "role": "primary",
+      "name": "qwen",
+      "pid": 10852,
+      "port": 18083,
+      "load_time_ms": 2151.77,
+      "ram_mb": 1899.98,
+      "host_ram_pct": 86.0
+    }
+  },
+  "primary_integration": {
+    "latency_ms": 3129.92,
+    "ram_mb": 1909.51
+  }
+}

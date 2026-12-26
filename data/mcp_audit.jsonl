@@ -1,0 +1,65 @@
+{"timestamp": 1787834544.6691563, "server": "hydra_core_server", "tool": "calculate_gcd", "params": {"a": 48, "b": 18}, "permitted": true, "result": "simulated"}
+{"timestamp": 1787834727.306224, "server": "hydra_core_server", "tool": "calculate_gcd", "params": {"a": 48, "b": 18}, "permitted": true, "result": "simulated"}
+{"timestamp": 1787834789.5894442, "server": "hydra_core_server", "tool": "calculate_gcd", "params": {"a": 48, "b": 18}, "permitted": true, "result": "simulated"}
+{"timestamp": 1787836182.2027533, "server": "test_server", "tool": "read_file_tool", "params": {"path": "C:\\Windows\\System32\\calc.exe"}, "permitted": false, "result": "Access blocked to security-sensitive resource (System32)"}
+{"timestamp": 1787836182.2056823, "server": "test_server", "tool": "read_file_tool", "params": {"path": "D:\\Project bot\\VS code Bot opencode\\README.md"}, "permitted": true, "result": "simulated"}
+{"timestamp": 1787836260.1510668, "server": "test_server", "tool": "read_file_tool", "params": {"path": "C:\\Windows\\System32\\calc.exe"}, "permitted": false, "result": "Access blocked to security-sensitive resource (System32)"}
+{"timestamp": 1787836260.1588602, "server": "test_server", "tool": "read_file_tool", "params": {"path": "D:\\Project bot\\VS code Bot opencode\\README.md"}, "permitted": true, "result": "simulated"}
+{"timestamp": 1787836301.1222274, "server": "hydra_core_server", "tool": "calculate_gcd", "params": {"a": 48, "b": 18}, "permitted": true, "result": "simulated"}
+{"timestamp": 1787836322.4041533, "server": "test_server", "tool": "read_file_tool", "params": {"path": "C:\\Windows\\System32\\calc.exe"}, "permitted": false, "result": "Access blocked to security-sensitive resource (System32)"}
+{"timestamp": 1787836322.4075778, "server": "test_server", "tool": "read_file_tool", "params": {"path": "D:\\Project bot\\VS code Bot opencode\\README.md"}, "permitted": true, "result": "simulated"}
+{"timestamp": 1787837205.1190746, "server": "hydra_core_server", "tool": "calculate_gcd", "params": {"a": 48, "b": 18}, "permitted": true, "result": "simulated"}
+{"timestamp": 1787837226.4663153, "server": "test_server", "tool": "read_file_tool", "params": {"path": "C:\\Windows\\System32\\calc.exe"}, "permitted": false, "result": "Access blocked to security-sensitive resource (System32)"}
+{"timestamp": 1787837226.524762, "server": "test_server", "tool": "read_file_tool", "params": {"path": "D:\\Project bot\\VS code Bot opencode\\README.md"}, "permitted": true, "result": "simulated"}
+{"timestamp": 1787837375.4279628, "server": "hydra_core_server", "tool": "calculate_gcd", "params": {"a": 48, "b": 18}, "permitted": true, "result": "simulated"}
+{"timestamp": 1787837396.9300163, "server": "test_server", "tool": "read_file_tool", "params": {"path": "C:\\Windows\\System32\\calc.exe"}, "permitted": false, "result": "Access blocked to security-sensitive resource (System32)"}
+{"timestamp": 1787837396.9426775, "server": "test_server", "tool": "read_file_tool", "params": {"path": "D:\\Project bot\\VS code Bot opencode\\README.md"}, "permitted": true, "result": "simulated"}
+{"timestamp": 1787839715.7521102, "server": "hydra_core_server", "tool": "calculate_gcd", "params": {"a": 48, "b": 18}, "permitted": true, "result": "simulated"}
+{"timestamp": 1787839737.2817397, "server": "test_server", "tool": "read_file_tool", "params": {"path": "C:\\Windows\\System32\\calc.exe"}, "permitted": false, "result": "Access blocked to security-sensitive resource (System32)"}
+{"timestamp": 1787839737.289244, "server": "test_server", "tool": "read_file_tool", "params": {"path": "D:\\Project bot\\VS code Bot opencode\\README.md"}, "permitted": true, "result": "simulated"}
+{"timestamp": 1787839877.830181, "server": "hydra_core_server", "tool": "calculate_gcd", "params": {"a": 48, "b": 18}, "permitted": true, "result": "simulated"}
+{"timestamp": 1787839899.1150188, "server": "test_server", "tool": "read_file_tool", "params": {"path": "C:\\Windows\\System32\\calc.exe"}, "permitted": false, "result": "Access blocked to security-sensitive resource (System32)"}
+{"timestamp": 1787839899.2190416, "server": "test_server", "tool": "read_file_tool", "params": {"path": "D:\\Project bot\\VS code Bot opencode\\README.md"}, "permitted": true, "result": "simulated"}
+{"timestamp": 1787840453.8092542, "server": "hydra_core_server", "tool": "calculate_gcd", "params": {"a": 48, "b": 18}, "permitted": true, "result": "simulated"}
+{"timestamp": 1787840475.1319938, "server": "test_server", "tool": "read_file_tool", "params": {"path": "C:\\Windows\\System32\\calc.exe"}, "permitted": false, "result": "Access blocked to security-sensitive resource (System32)"}
+{"timestamp": 1787840475.1342392, "server": "test_server", "tool": "read_file_tool", "params": {"path": "D:\\Project bot\\VS code Bot opencode\\README.md"}, "permitted": true, "result": "simulated"}
+{"timestamp": 1787840547.2690644, "server": "hydra_core_server", "tool": "calculate_gcd", "params": {"a": 48, "b": 18}, "permitted": true, "result": "simulated"}
+{"timestamp": 1787840568.5308924, "server": "test_server", "tool": "read_file_tool", "params": {"path": "C:\\Windows\\System32\\calc.exe"}, "permitted": false, "result": "Access blocked to security-sensitive resource (System32)"}
+{"timestamp": 1787840568.5334318, "server": "test_server", "tool": "read_file_tool", "params": {"path": "D:\\Project bot\\VS code Bot opencode\\README.md"}, "permitted": true, "result": "simulated"}
+{"timestamp": 1787840757.3053749, "server": "hydra_core_server", "tool": "calculate_gcd", "params": {"a": 48, "b": 18}, "permitted": true, "result": "simulated"}
+{"timestamp": 1787840778.5817358, "server": "test_server", "tool": "read_file_tool", "params": {"path": "C:\\Windows\\System32\\calc.exe"}, "permitted": false, "result": "Access blocked to security-sensitive resource (System32)"}
+{"timestamp": 1787840778.586515, "server": "test_server", "tool": "read_file_tool", "params": {"path": "D:\\Project bot\\VS code Bot opencode\\README.md"}, "permitted": true, "result": "simulated"}
+{"timestamp": 1787840897.923362, "server": "hydra_core_server", "tool": "calculate_gcd", "params": {"a": 48, "b": 18}, "permitted": true, "result": "simulated"}
+{"timestamp": 1787840919.2733805, "server": "test_server", "tool": "read_file_tool", "params": {"path": "C:\\Windows\\System32\\calc.exe"}, "permitted": false, "result": "Access blocked to security-sensitive resource (System32)"}
+{"timestamp": 1787840919.2760053, "server": "test_server", "tool": "read_file_tool", "params": {"path": "D:\\Project bot\\VS code Bot opencode\\README.md"}, "permitted": true, "result": "simulated"}
+{"timestamp": 1796113727.586297, "server": "hydra_core_server", "tool": "calculate_gcd", "params": {"a": 48, "b": 18}, "permitted": true, "result": "simulated"}
+{"timestamp": 1796113770.0931766, "server": "test_server", "tool": "read_file_tool", "params": {"path": "C:\\Windows\\System32\\calc.exe"}, "permitted": false, "result": "Access blocked to security-sensitive resource (System32)"}
+{"timestamp": 1796113770.0966196, "server": "test_server", "tool": "read_file_tool", "params": {"path": "D:\\code 1\\Project bot\\VS code Bot opencode\\README.md"}, "permitted": true, "result": "simulated"}
+{"timestamp": 1796113824.5404985, "server": "hydra_core_server", "tool": "calculate_gcd", "params": {"a": 48, "b": 18}, "permitted": true, "result": "simulated"}
+{"timestamp": 1796113867.2914073, "server": "test_server", "tool": "read_file_tool", "params": {"path": "C:\\Windows\\System32\\calc.exe"}, "permitted": false, "result": "Access blocked to security-sensitive resource (System32)"}
+{"timestamp": 1796113867.294364, "server": "test_server", "tool": "read_file_tool", "params": {"path": "D:\\code 1\\Project bot\\VS code Bot opencode\\README.md"}, "permitted": true, "result": "simulated"}
+{"timestamp": 1796116833.0769384, "server": "hydra_core_server", "tool": "calculate_gcd", "params": {"a": 48, "b": 18}, "permitted": true, "result": "simulated"}
+{"timestamp": 1796116875.7811987, "server": "test_server", "tool": "read_file_tool", "params": {"path": "C:\\Windows\\System32\\calc.exe"}, "permitted": false, "result": "Access blocked to security-sensitive resource (System32)"}
+{"timestamp": 1796116876.1686165, "server": "test_server", "tool": "read_file_tool", "params": {"path": "D:\\code 1\\Project bot\\VS code Bot opencode\\README.md"}, "permitted": true, "result": "simulated"}
+{"timestamp": 1796120264.1762567, "server": "hydra_core_server", "tool": "calculate_gcd", "params": {"a": 48, "b": 18}, "permitted": true, "result": "simulated"}
+{"timestamp": 1796120306.6340413, "server": "test_server", "tool": "read_file_tool", "params": {"path": "C:\\Windows\\System32\\calc.exe"}, "permitted": false, "result": "Access blocked to security-sensitive resource (System32)"}
+{"timestamp": 1796120306.641109, "server": "test_server", "tool": "read_file_tool", "params": {"path": "D:\\code 1\\Project bot\\VS code Bot opencode\\README.md"}, "permitted": true, "result": "simulated"}
+{"timestamp": 1796124498.3386328, "server": "hydra_core_server", "tool": "calculate_gcd", "params": {"a": 48, "b": 18}, "permitted": true, "result": "simulated"}
+{"timestamp": 1796124540.928059, "server": "test_server", "tool": "read_file_tool", "params": {"path": "C:\\Windows\\System32\\calc.exe"}, "permitted": false, "result": "Access blocked to security-sensitive resource (System32)"}
+{"timestamp": 1796124540.9310236, "server": "test_server", "tool": "read_file_tool", "params": {"path": "D:\\code 1\\Project bot\\VS code Bot opencode\\README.md"}, "permitted": true, "result": "simulated"}
+{"timestamp": 1796126349.1298993, "server": "hydra_core_server", "tool": "calculate_gcd", "params": {"a": 48, "b": 18}, "permitted": true, "result": "simulated"}
+{"timestamp": 1796126391.6623495, "server": "test_server", "tool": "read_file_tool", "params": {"path": "C:\\Windows\\System32\\calc.exe"}, "permitted": false, "result": "Access blocked to security-sensitive resource (System32)"}
+{"timestamp": 1796126391.670379, "server": "test_server", "tool": "read_file_tool", "params": {"path": "D:\\code 1\\Project bot\\VS code Bot opencode\\README.md"}, "permitted": true, "result": "simulated"}
+{"timestamp": 1796135348.1061642, "server": "hydra_core_server", "tool": "calculate_gcd", "params": {"a": 48, "b": 18}, "permitted": true, "result": "simulated"}
+{"timestamp": 1796135390.868322, "server": "test_server", "tool": "read_file_tool", "params": {"path": "C:\\Windows\\System32\\calc.exe"}, "permitted": false, "result": "Access blocked to security-sensitive resource (System32)"}
+{"timestamp": 1796135390.8711576, "server": "test_server", "tool": "read_file_tool", "params": {"path": "D:\\code 1\\Project bot\\VS code Bot opencode\\README.md"}, "permitted": true, "result": "simulated"}
+{"timestamp": 1796289172.2002175, "server": "hydra_core_server", "tool": "calculate_gcd", "params": {"a": 48, "b": 18}, "permitted": true, "result": "simulated"}
+{"timestamp": 1796473539.3334482, "server": "hydra_core_server", "tool": "calculate_gcd", "params": {"a": 48, "b": 18}, "permitted": true, "result": "simulated"}
+{"timestamp": 1796473560.7687218, "server": "test_server", "tool": "read_file_tool", "params": {"path": "C:\\Windows\\System32\\calc.exe"}, "permitted": false, "result": "Access blocked to security-sensitive resource (System32)"}
+{"timestamp": 1796473560.7744977, "server": "test_server", "tool": "read_file_tool", "params": {"path": "D:\\code 1\\Project bot\\VS code Bot opencode\\README.md"}, "permitted": true, "result": "simulated"}
+{"timestamp": 1796643972.6596944, "server": "hydra_core_server", "tool": "calculate_gcd", "params": {"a": 48, "b": 18}, "permitted": true, "result": "simulated"}
+{"timestamp": 1796643994.6601956, "server": "test_server", "tool": "read_file_tool", "params": {"path": "C:\\Windows\\System32\\calc.exe"}, "permitted": false, "result": "Access blocked to security-sensitive resource (System32)"}
+{"timestamp": 1796643994.6720898, "server": "test_server", "tool": "read_file_tool", "params": {"path": "D:\\code 1\\Project bot\\VS code Bot opencode\\README.md"}, "permitted": true, "result": "simulated"}
+{"timestamp": 1796901744.1931393, "server": "hydra_core_server", "tool": "calculate_gcd", "params": {"a": 48, "b": 18}, "permitted": true, "result": "simulated"}
+{"timestamp": 1796901786.784337, "server": "test_server", "tool": "read_file_tool", "params": {"path": "C:\\Windows\\System32\\calc.exe"}, "permitted": false, "result": "Access blocked to security-sensitive resource (System32)"}
+{"timestamp": 1796901786.7923396, "server": "test_server", "tool": "read_file_tool", "params": {"path": "D:\\code 1\\Project bot\\hydra latest ready chatbot\\README.md"}, "permitted": true, "result": "simulated"}

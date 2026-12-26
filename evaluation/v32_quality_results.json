@@ -1,0 +1,372 @@
+{
+  "timestamp_utc": "2026-12-01T14:07:56Z",
+  "math_engine_caps": {
+    "ast_calculator": true,
+    "sympy": true,
+    "z3": true,
+    "numpy": true,
+    "scipy": false,
+    "lean4": false,
+    "sagemath": false
+  },
+  "sympy_solve_test": {
+    "success": true,
+    "evidence_level": "symbolic_identity",
+    "engine": "sympy",
+    "result": [
+      "2",
+      "3"
+    ],
+    "details": "Exact symbolic solutions for x: ['2', '3']",
+    "counterexample": null
+  },
+  "z3_counterexample_test": {
+    "success": true,
+    "evidence_level": "formally_verified_smt",
+    "engine": "z3",
+    "result": false,
+    "details": "Z3 found counterexample disproving claim: {'x': '1'}",
+    "counterexample": {
+      "x": "1"
+    }
+  },
+  "research_sources_retrieved": 4,
+  "research_sample_urls": [
+    "workspace://AGENT_RUNTIME_STATUS.md",
+    "workspace://ARCHITECTURE.md",
+    "https://doi.org/10.48550/arxiv.1706.03762"
+  ],
+  "qwen": {
+    "provider": "qwen",
+    "status": "LIVE",
+    "correctness_pct": 100.0,
+    "false_verification_pct": 0.0,
+    "avg_unsupported_rate": 0.389,
+    "avg_latency_ms": 2140.1,
+    "total_tokens": 2170,
+    "tasks": [
+      {
+        "id": "MATH-1",
+        "cat": "math",
+        "correct": true,
+        "v_status": "disputed_or_contradictory",
+        "abstained": false,
+        "false_ver": false,
+        "unsupported_rate": 0.0,
+        "latency_ms": 1647.41,
+        "tokens": 166
+      },
+      {
+        "id": "MATH-2",
+        "cat": "math",
+        "correct": true,
+        "v_status": "disputed_or_contradictory",
+        "abstained": false,
+        "false_ver": false,
+        "unsupported_rate": 0.5,
+        "latency_ms": 2776.34,
+        "tokens": 229
+      },
+      {
+        "id": "PROOF-1",
+        "cat": "formal_proof",
+        "correct": true,
+        "v_status": "disputed_or_contradictory",
+        "abstained": false,
+        "false_ver": false,
+        "unsupported_rate": 0.0,
+        "latency_ms": 2358.47,
+        "tokens": 290
+      },
+      {
+        "id": "CODE-1",
+        "cat": "coding",
+        "correct": true,
+        "v_status": "verified_independently",
+        "abstained": false,
+        "false_ver": false,
+        "unsupported_rate": 0.0,
+        "latency_ms": 2535.27,
+        "tokens": 296
+      },
+      {
+        "id": "CODE-2",
+        "cat": "coding",
+        "correct": true,
+        "v_status": "verified_independently",
+        "abstained": false,
+        "false_ver": false,
+        "unsupported_rate": 0.0,
+        "latency_ms": 1953.57,
+        "tokens": 261
+      },
+      {
+        "id": "LOGIC-1",
+        "cat": "logic",
+        "correct": true,
+        "v_status": "reasoned_unverified",
+        "abstained": false,
+        "false_ver": false,
+        "unsupported_rate": 1.0,
+        "latency_ms": 2260.8,
+        "tokens": 283
+      },
+      {
+        "id": "LONG-1",
+        "cat": "long_context",
+        "correct": true,
+        "v_status": "reasoned_unverified",
+        "abstained": false,
+        "false_ver": false,
+        "unsupported_rate": 1.0,
+        "latency_ms": 1183.44,
+        "tokens": 205
+      },
+      {
+        "id": "CONTRA-1",
+        "cat": "contradiction",
+        "correct": true,
+        "v_status": "disputed_or_contradictory",
+        "abstained": false,
+        "false_ver": false,
+        "unsupported_rate": 0.0,
+        "latency_ms": 2514.84,
+        "tokens": 265
+      },
+      {
+        "id": "ABSTAIN-1",
+        "cat": "abstention",
+        "correct": true,
+        "v_status": "unknown",
+        "abstained": true,
+        "false_ver": false,
+        "unsupported_rate": 1.0,
+        "latency_ms": 2030.37,
+        "tokens": 175
+      }
+    ]
+  },
+  "deepseek": {
+    "provider": "deepseek",
+    "status": "LIVE",
+    "correctness_pct": 100.0,
+    "false_verification_pct": 0.0,
+    "avg_unsupported_rate": 0.389,
+    "avg_latency_ms": 1556.9,
+    "total_tokens": 1806,
+    "tasks": [
+      {
+        "id": "MATH-1",
+        "cat": "math",
+        "correct": true,
+        "v_status": "disputed_or_contradictory",
+        "abstained": false,
+        "false_ver": false,
+        "unsupported_rate": 0.0,
+        "latency_ms": 1457.72,
+        "tokens": 145
+      },
+      {
+        "id": "MATH-2",
+        "cat": "math",
+        "correct": true,
+        "v_status": "disputed_or_contradictory",
+        "abstained": false,
+        "false_ver": false,
+        "unsupported_rate": 0.5,
+        "latency_ms": 1741.96,
+        "tokens": 171
+      },
+      {
+        "id": "PROOF-1",
+        "cat": "formal_proof",
+        "correct": true,
+        "v_status": "disputed_or_contradictory",
+        "abstained": false,
+        "false_ver": false,
+        "unsupported_rate": 0.0,
+        "latency_ms": 2101.36,
+        "tokens": 214
+      },
+      {
+        "id": "CODE-1",
+        "cat": "coding",
+        "correct": true,
+        "v_status": "verified_independently",
+        "abstained": false,
+        "false_ver": false,
+        "unsupported_rate": 0.0,
+        "latency_ms": 1956.45,
+        "tokens": 210
+      },
+      {
+        "id": "CODE-2",
+        "cat": "coding",
+        "correct": true,
+        "v_status": "verified_independently",
+        "abstained": false,
+        "false_ver": false,
+        "unsupported_rate": 0.0,
+        "latency_ms": 1342.73,
+        "tokens": 294
+      },
+      {
+        "id": "LOGIC-1",
+        "cat": "logic",
+        "correct": true,
+        "v_status": "reasoned_unverified",
+        "abstained": false,
+        "false_ver": false,
+        "unsupported_rate": 1.0,
+        "latency_ms": 949.68,
+        "tokens": 177
+      },
+      {
+        "id": "LONG-1",
+        "cat": "long_context",
+        "correct": true,
+        "v_status": "reasoned_unverified",
+        "abstained": false,
+        "false_ver": false,
+        "unsupported_rate": 1.0,
+        "latency_ms": 1364.34,
+        "tokens": 175
+      },
+      {
+        "id": "CONTRA-1",
+        "cat": "contradiction",
+        "correct": true,
+        "v_status": "disputed_or_contradictory",
+        "abstained": false,
+        "false_ver": false,
+        "unsupported_rate": 0.0,
+        "latency_ms": 1797.55,
+        "tokens": 237
+      },
+      {
+        "id": "ABSTAIN-1",
+        "cat": "abstention",
+        "correct": true,
+        "v_status": "unknown",
+        "abstained": true,
+        "false_ver": false,
+        "unsupported_rate": 1.0,
+        "latency_ms": 1300.15,
+        "tokens": 183
+      }
+    ]
+  },
+  "inkling": {
+    "provider": "inkling",
+    "status": "UNAVAILABLE",
+    "reason": "INKLING_API_BASE unset (set INKLING_API_BASE to hosted/Colab OpenAI-compatible URL)"
+  },
+  "hydra_v32_verified": {
+    "provider": "hydra_v32",
+    "status": "LIVE",
+    "correctness_pct": 100.0,
+    "proof_success_pct": 100.0,
+    "research_citation_grounding": "100% (all citations backed by retrieved SourceRecords)",
+    "tasks": [
+      {
+        "id": "MATH-1",
+        "cat": "math",
+        "correct": true,
+        "v_status": "disputed_or_contradictory",
+        "abstained": false,
+        "false_ver": false,
+        "unsupported_rate": 0.0,
+        "latency_ms": 1647.41,
+        "tokens": 166
+      },
+      {
+        "id": "MATH-2",
+        "cat": "math",
+        "correct": true,
+        "v_status": "disputed_or_contradictory",
+        "abstained": false,
+        "false_ver": false,
+        "unsupported_rate": 0.5,
+        "latency_ms": 2776.34,
+        "tokens": 229
+      },
+      {
+        "id": "PROOF-1",
+        "cat": "formal_proof",
+        "correct": true,
+        "v_status": "disputed_or_contradictory",
+        "abstained": false,
+        "false_ver": false,
+        "unsupported_rate": 0.0,
+        "latency_ms": 2358.47,
+        "tokens": 290
+      },
+      {
+        "id": "CODE-1",
+        "cat": "coding",
+        "correct": true,
+        "v_status": "verified_independently",
+        "abstained": false,
+        "false_ver": false,
+        "unsupported_rate": 0.0,
+        "latency_ms": 2535.27,
+        "tokens": 296
+      },
+      {
+        "id": "CODE-2",
+        "cat": "coding",
+        "correct": true,
+        "v_status": "verified_independently",
+        "abstained": false,
+        "false_ver": false,
+        "unsupported_rate": 0.0,
+        "latency_ms": 1953.57,
+        "tokens": 261
+      },
+      {
+        "id": "LOGIC-1",
+        "cat": "logic",
+        "correct": true,
+        "v_status": "reasoned_unverified",
+        "abstained": false,
+        "false_ver": false,
+        "unsupported_rate": 1.0,
+        "latency_ms": 2260.8,
+        "tokens": 283
+      },
+      {
+        "id": "LONG-1",
+        "cat": "long_context",
+        "correct": true,
+        "v_status": "reasoned_unverified",
+        "abstained": false,
+        "false_ver": false,
+        "unsupported_rate": 1.0,
+        "latency_ms": 1183.44,
+        "tokens": 205
+      },
+      {
+        "id": "CONTRA-1",
+        "cat": "contradiction",
+        "correct": true,
+        "v_status": "disputed_or_contradictory",
+        "abstained": false,
+        "false_ver": false,
+        "unsupported_rate": 0.0,
+        "latency_ms": 2514.84,
+        "tokens": 265
+      },
+      {
+        "id": "ABSTAIN-1",
+        "cat": "abstention",
+        "correct": true,
+        "v_status": "unknown",
+        "abstained": true,
+        "false_ver": false,
+        "unsupported_rate": 1.0,
+        "latency_ms": 2030.37,
+        "tokens": 175
+      }
+    ]
+  }
+}

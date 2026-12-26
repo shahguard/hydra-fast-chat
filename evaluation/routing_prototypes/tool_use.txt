@@ -1,0 +1,15 @@
+Search the project workspace for all files matching the glob '*.spec.ts' and return their file paths.
+Execute git status to check for uncommitted changes or untracked files in the working directory.
+Create a new directory structure named 'data/schedules/2026' on the local filesystem.
+Query the active operating system processes and terminate the stalled Python process on port 8080.
+Move all generated CSV report files from 'temp/' to the 'archive/' directory on disk.
+Inspect 'package.json' on disk and list all dependencies with their pinned versions.
+Run the test suite in 'tests/unit/' using pytest and save the test results report to a file.
+Search the codebase for all occurrences of the deprecated function name 'get_legacy_dimensions'.
+Create an empty marker file named 'EXPORT_COMPLETE.lock' in the root output folder.
+List all directories inside 'core/' and display their file counts and sizes.
+Delete all temporary '.pyc' files and cache folders across the entire workspace directory.
+Read the first 50 lines of 'config/settings.env' and display the key-value configuration pairs.
+Execute the linting command 'flake8 core/' and output any formatting errors.
+Copy the template file 'templates/quote_base.json' to 'data/quotes/quote_2001.json'.
+Inspect available disk space on the primary partition and report free gigabytes.

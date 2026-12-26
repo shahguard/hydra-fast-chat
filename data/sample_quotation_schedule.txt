@@ -1,0 +1,6 @@
+# Sample Architectural Glass Quotation Schedule (Real Workspace Document)
+# Project: Commercial Facade Package A
+# Format: Item | Width(mm) x Height(mm) | Qty | Specification
+
+Panel-01 | 4381 x 2946 mm | qty: 1 | 12mm Toughened Clear
+Panel-02 | 2400 x 1200 mm | qty: 4 | 6mm Double Glazed
